@@ -1,8 +1,8 @@
 ### **Table of Contents**
 
 - [Introduction](./Home)
-  - [Introduction](./Home#WhatsPythonjamfJctl)
-  - [Introduction](./Home#GettingHelp)
+  - [What's `python-jamf` & `jctl`](./Home#WhatsPythonjamfJctl)
+  - [Getting Help](./Home#GettingHelp)
 - [Requirements](./Requirements)
   - [Installation](./Requirements#Installation)
   - [Patch.py](./Requirements#patch.py)
