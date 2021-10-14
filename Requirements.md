@@ -36,19 +36,23 @@ brew install python3
 python3
 ```
 
-```python
-import jamf
-```
+Change the directory you would like it located in.
 
-macOS does not include python3. You can get python3 with [Anaconda](https://www.anaconda.com/) or [Homerew](https://brew.sh/). For example, this is how you install python3 with Homebrew.
+#### Install Globally Using pip
+To install python-jamf globally:
 
 ```bash
-brew install python3
+sudo pip3 install jctl
 ```
 
-## Installation
+#### Install for Current User using pip
 
-Change the directory you would like it located in.
+To install it locally for the current user:
+
+```bash
+pip3 install jctl --user
+```
+#### Or Cloning Repository
 
 ```bash
 git clone https://github.com/univ-of-utah-marriott-library-apple/jctl.git
