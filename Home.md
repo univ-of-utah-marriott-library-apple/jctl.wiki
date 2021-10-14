@@ -1,8 +1,14 @@
-# Welcome to the python-jamf wiki!
+# Welcome to the `jctl` wiki!
 
 ## Introduction
 
-`jctl` is a Python 3 utility that depends on `python-jamf`. You can not use this utility without `python-jamf` installed first. See the `python-jamf` [repository](https://github.com/univ-of-utah-marriott-library-apple/python-jamf) to learn more details and how to install it.
+`jctl` is a command line based tool to make using `python-jamf`, a Python 3 module to access Jamf Pro Classic API, easier to use. `jctl` uses `python-jamf` to select objects to create, delete, print and update. It allows performing Jamf Pro repetitive tasks quickly and provides options not available in the web GUI. It is similar to SQL statements, but far less complex.
+
+Along with `jctl` there are a few other tools that utilize `jctl` and `python-jamf`.
+`patch.py` is a script designed to automate the patching process.
+`pkgctl` is similar to 'patch.py' but with a command line interface.
+
+For more information on how [python-jamf](https://github.com/univ-of-utah-marriott-library-apple/python-jamf) works, please visit the Github page.
 
 
 ### Searching the wiki
