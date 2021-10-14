@@ -7,6 +7,6 @@
   - [Installation](./Requirements#Installation)
   - [Patch](./Requirements#Patch)
   - [Other Scripts](./Requirements#OtherSripts)
- - [More](./More)
+- [More](./More)
   - [Uninstall](./More#Uninstall)
   - [Contributors](./More#Contributors)
