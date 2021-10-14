@@ -30,7 +30,7 @@ Proceed (Y/n)? Y
 If you cloned the `jctl` repository to your local system. Simply use Finder or terminal to remove the corresponding parent directory.
 
 ```bash
-rm -rf /path/to/jctl_rep
+rm -rf /path/to/jctl_repo
 ```
 
 <a name="Contributors"></a>
