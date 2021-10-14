@@ -108,11 +108,3 @@ The following scripts are preliminary scripts to update polcies en masse. Becaus
 * policy_packages.py, allows you to change all policy packages at once
 
 Please see the headers of these scripts for instructions. They aren't exactly normal scripts. This is still 0.1.
-
-## Contributers
-
-- Sam Forester
-- James Reynolds
-- Topher Nadauld
-- Richard Glaser
-- Tony Williams
