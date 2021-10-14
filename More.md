@@ -1,10 +1,12 @@
+<a name="Uninstall"></a>
 ## Uninstall
 
-Uninstalling `jctl` is easy if you installed it via `pip`. pip is the package installer for Python. To uninstall `jctl` run the following command:
+### Package Installer for Python
+
+Uninstalling `jctl` is easy if you installed it via `pip`. `pip` is the package installer for Python. To uninstall `jctl` run the following command:
 
 ```bash
 pip3 uninstall jctl
-
 ```
 
 `pip` will ask you if you want to remove the repositories.
@@ -22,6 +24,13 @@ Uninstalling jctl-1.1.11:
     /usr/local/lib/python3.10/site-packages/jctl-1.1.11.dist-info/*
 Proceed (Y/n)? Y
   Successfully uninstalled jctl-1.1.11
+```
+### Local Git Repository
+
+If you cloned the `jctl` repository to your local system. Simply use Finder or terminal to remove the corresponding parent directory.
+
+```bash
+rm -rf /path/to/jctl_rep
 ```
 
 <a name="Contributors"></a>
