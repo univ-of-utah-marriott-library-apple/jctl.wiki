@@ -15,6 +15,7 @@ python3
 ```python
 import jamf
 ```
+<a name="Installation"></a>
 
 ## Installation
 
@@ -56,9 +57,13 @@ git clone https://github.com/univ-of-utah-marriott-library-apple/jctl.git
 
 As you can see, we don't really have an install script yet...
 
-## patch.py
+<a name="Patch"></a>
 
-This tool so far
+## Patch
+
+Originally, it was a "patch" project that was focused on patch management including installer package management, patch management, including assigning package to patch definition, updating versions, version release branching (i.e. development, testing, production), and scripting and automation.
+
+`patch.py` is a script designed to automate the patching process.
 
 ### Getting Help
 
@@ -99,12 +104,13 @@ patch.py info /PATH/TO/PACKAGE
 patch.py upload /PATH/TO/PACKAGE
 patch.py remove <PACKAGE NAME>
 ```
+<a name="OtherScripts"></a>
 
-## Other scripts
+## Other Scripts
 
 The following scripts are preliminary scripts to update polcies en masse. Because they are still 0.1, we aren't making docs yet. But here they are if you want to check them out.
 
-* policy_categories.py, allows you to change all policy categories at once
-* policy_packages.py, allows you to change all policy packages at once
+* `policy_categories.py`, allows you to change all policy categories at once
+* `policy_packages.py`, allows you to change all policy packages at once
 
 Please see the headers of these scripts for instructions. They aren't exactly normal scripts. This is still 0.1.
