@@ -3,7 +3,9 @@
 
 ### Package Installer for Python
 
-Uninstalling `jctl` is easy if you installed it via `pip`. `pip` is the package installer for Python. To uninstall `jctl` run the following command:
+Uninstalling `jctl` is easy if you installed it via `pip`. `pip` is the package installer for Python.
+
+To uninstall `jctl` run the following command:
 
 ```bash
 pip3 uninstall jctl
