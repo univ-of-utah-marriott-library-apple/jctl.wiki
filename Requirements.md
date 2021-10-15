@@ -140,13 +140,77 @@ patch.py update --help
 patch.py list
 ```
 
-### List all uploaded packages
+For example...
+
+```bash
+$ patch.py list
+1Password 7
+ATLAS.ti
+Adobe AIR
+Adobe Acrobat DC
+Adobe Acrobat Reader DC
+Adobe After Effects 2020
+Adobe After Effects 2021 - Intel
+Adobe Animate 2020
+Adobe Animate 2021 - Intel
+Adobe Audition 2020
+Adobe Audition 2021 - Intel
+Adobe Bridge 2020
+Adobe Bridge 2021 - Intel
+Adobe Character Animator 2020
+Adobe Character Animator 2021 - Intel
+Adobe Digital Editions
+Adobe Dimension - Intel
+Adobe Dreamweaver 2020
+Adobe Dreamweaver 2021 - Intel
+Adobe Flash Player
+Adobe Illustrator 2020
+Adobe Illustrator 2021 - Intel
+Adobe InCopy 2020
+Adobe InCopy 2021 - Intel
+Adobe InDesign 2020
+Adobe InDesign 2021 - Intel
+Adobe Lightroom CC
+Adobe Lightroom Classic
+Adobe Media Encoder 2020
+Adobe Media Encoder 2021
+Adobe Photoshop 2020
+Adobe Photoshop 2021
+Adobe Prelude 2020
+Adobe Prelude 2021
+Adobe Premiere Pro 2020
+Adobe Premiere Pro 2021
+Adobe Premiere Rush
+Adobe Shockwave Player
+Adobe XD
+Alfred
+Amadeus Pro
+Amphetamine
+.
+.
+.
+Xcode
+YakYak
+Zoom Plugin for Microsoft Outlook
+Zotero
+calibre
+iMazing Profile Editor
+iMovie
+iTerm
+macOS
+texmaker
+zoom.us
+```
+
+
+
+### List all Uploaded Packages
 
 ```bash
 patch.py list --pkgs
 ```
 
-### List all versions (and associated packages)
+### List All Versions (and associated packages)
 
 ```bash
 patch.py list --versions <Name of Patch Management Title>
