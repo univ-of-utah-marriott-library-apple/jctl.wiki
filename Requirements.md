@@ -104,7 +104,7 @@ git clone https://github.com/univ-of-utah-marriott-library-apple/jctl.git
 For example...
 
 ```bash
-$$ git clone https://github.com/univ-of-utah-marriott-library-apple/jctl.git
+$ git clone https://github.com/univ-of-utah-marriott-library-apple/jctl.git
 Cloning into 'jctl'...
 remote: Enumerating objects: 605, done.
 remote: Counting objects: 100% (182/182), done.
