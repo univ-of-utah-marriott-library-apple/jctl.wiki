@@ -243,8 +243,8 @@ zotero_5.0.96_2021.09.20_rcg.pkg
 ### List All Versions (and associated packages)
 
 ```bash
-patch.py list --versions <Name of Patch Management Title>
-patch.py list --patches <Name of Patch Management Title>
+patch.py list --versions <Patch Name>
+patch.py list --patches <Patch Name>
 ```
 For example...
 
@@ -264,7 +264,7 @@ $ patch.py list --version Zotero
  5.0.90:  -
  5.0.89:  -
  5.0.88:  -
- 5.0.87:  -
+ 5.0.87:  zotero_5.0.87_2020.05.18_rcg.pkg
  5.0.86:  -
  5.0.85:  -
  5.0.84:  -
@@ -277,7 +277,7 @@ $ patch.py list --version Zotero
  5.0.77:  -
  5.0.76:  -
  5.0.75:  -
- 5.0.74:  -
+ 5.0.74:  zotero_5.0.74_2019.09.05_rcg.pkg
  5.0.73:  -
  5.0.72:  -
  5.0.71:  -
@@ -371,6 +371,61 @@ zotero_5.0.74_2019.09.05_rcg.pkg
 zotero_5.0.87_2020.05.18_rcg.pkg
 zotero_5.0.96_2021.09.20_rcg.pkg
 ```
+
+### List Patch Versions & Patch Policy
+
+```bash
+patch.py patch list --patch <Patch Name>
+```
+
+For example...
+
+```bash
+$ patch.py patch list --patch Zotero
+5.0.87:  Guinea Pig - Lab -  Zotero
+5.0.87:  Guinea Pig - Staff -  Zotero
+5.0.87:  Stable - Lab -  Zotero
+5.0.87:  Stable - Staff -  Zotero
+5.0.87:  Tech - Main Boxes -  Zotero
+5.0.87:  Tech - Test Boxes -  Zotero
+```
+
+### Update Patch Versions by Patch Policy
+
+```bash
+patch.py update <Name of Patch Policy> <Patch Version> <Patch Name>
+```
+
+#### Update Patch Version for Individual Patch Policy
+
+For example...
+
+```bash
+$ patch.py update --tech 5.0.96.3 Zotero
+```
+
+```bash
+$ patch.py update --guinea-pig 5.0.96.3 Zotero
+```
+
+```bash
+$ patch.py update --stable 5.0.96.3 Zotero
+```
+
+#### Assign Package to New Patch Defintion Version
+
+```bash
+$ patch.py patch.py update --pkg <Patch Version> <Installer Package Name> <Patch Name>
+```
+
+For example...
+
+```bash
+$ patch.py update --pkg 5.0.96.3 zotero_5.0.96_2021.09.20_rcg.pkg Zotero
+2021-10-15 15:40:45,526:     INFO: __main__ - update_softwaretitle_packages(): updating patch software title: Zotero (370)
+2021-10-15 15:40:46,311:     INFO: __main__ - update_softwaretitle_packages(): succesfully updated: Zotero
+```
+
 
 ### Modify Patch settings
 
