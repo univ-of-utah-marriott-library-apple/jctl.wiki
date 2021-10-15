@@ -49,6 +49,23 @@ To install it locally for the current user:
 ```bash
 pip3 install jctl --user
 ```
+
+For example...
+
+```bash
+$ pip3 install jctl --user
+Requirement already satisfied: jctl in /Users/u0105821/.local/lib/python3.8/site-packages (1.1.11)
+Requirement already satisfied: python-jamf>=0.6.9 in /Users/u0105821/.local/lib/python3.8/site-packages (from jctl) (0.6.9)
+Requirement already satisfied: keyring>=23.0.0 in /Users/u0105821/.local/lib/python3.8/site-packages (from python-jamf>=0.6.9->jctl) (23.2.1)
+Requirement already satisfied: requests>=2.24.0 in /opt/anaconda3/lib/python3.8/site-packages (from python-jamf>=0.6.9->jctl) (2.25.1)
+Requirement already satisfied: importlib-metadata>=3.6 in /opt/anaconda3/lib/python3.8/site-packages (from keyring>=23.0.0->python-jamf>=0.6.9->jctl) (3.10.0)
+Requirement already satisfied: zipp>=0.5 in /opt/anaconda3/lib/python3.8/site-packages (from importlib-metadata>=3.6->keyring>=23.0.0->python-jamf>=0.6.9->jctl) (3.4.1)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (2020.12.5)
+Requirement already satisfied: chardet<5,>=3.0.2 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (4.0.0)
+Requirement already satisfied: idna<3,>=2.5 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (2.10)
+Requirement already satisfied: urllib3<1.27,>=1.21.1 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (1.26.4)
+```
+
 #### Or Cloning Repository
 
 ```bash
