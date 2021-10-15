@@ -41,6 +41,35 @@ To install python-jamf globally:
 ```bash
 sudo pip3 install jctl
 ```
+For example...
+
+```bash
+$ sudo pip3 install jctl
+Collecting jctl
+  Downloading jctl-1.1.11-py3-none-any.whl (17 kB)
+Collecting python-jamf>=0.6.9
+  Downloading python_jamf-0.6.9-py3-none-any.whl (118 kB)
+     |████████████████████████████████| 118 kB 1.5 MB/s
+Requirement already satisfied: keyring>=23.0.0 in /usr/local/lib/python3.10/site-packages (from python-jamf>=0.6.9->jctl) (23.2.1)
+Requirement already satisfied: requests>=2.24.0 in /usr/local/lib/python3.10/site-packages (from python-jamf>=0.6.9->jctl) (2.24.0)
+Requirement already satisfied: SecretStorage>=3.2 in /usr/local/lib/python3.10/site-packages (from keyring>=23.0.0->python-jamf>=0.6.9->jctl) (3.3.1)
+Requirement already satisfied: importlib-metadata>=3.6 in /usr/local/lib/python3.10/site-packages (from keyring>=23.0.0->python-jamf>=0.6.9->jctl) (4.8.1)
+Requirement already satisfied: jeepney>=0.4.2 in /usr/local/lib/python3.10/site-packages (from keyring>=23.0.0->python-jamf>=0.6.9->jctl) (0.7.1)
+Requirement already satisfied: zipp>=0.5 in /usr/local/lib/python3.10/site-packages (from importlib-metadata>=3.6->keyring>=23.0.0->python-jamf>=0.6.9->jctl) (3.6.0)
+Requirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.10/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (2021.10.8)
+Requirement already satisfied: idna<3,>=2.5 in /usr/local/lib/python3.10/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (2.10)
+Requirement already satisfied: chardet<4,>=3.0.2 in /usr/local/lib/python3.10/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (3.0.4)
+Requirement already satisfied: urllib3!=1.25.0,!=1.25.1,<1.26,>=1.21.1 in /usr/local/lib/python3.10/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (1.25.11)
+Requirement already satisfied: cryptography>=2.0 in /usr/local/lib/python3.10/site-packages (from SecretStorage>=3.2->keyring>=23.0.0->python-jamf>=0.6.9->jctl) (35.0.0)
+Requirement already satisfied: cffi>=1.12 in /usr/local/lib/python3.10/site-packages (from cryptography>=2.0->SecretStorage>=3.2->keyring>=23.0.0->python-jamf>=0.6.9->jctl) (1.15.0)
+Requirement already satisfied: pycparser in /usr/local/lib/python3.10/site-packages (from cffi>=1.12->cryptography>=2.0->SecretStorage>=3.2->keyring>=23.0.0->python-jamf>=0.6.9->jctl) (2.20)
+Installing collected packages: python-jamf, jctl
+Successfully installed jctl-1.1.11 python-jamf-0.6.9
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+WARNING: You are using pip version 21.2.4; however, version 21.3 is available.
+You should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.
+
+```
 
 #### Install for Current User using pip
 
@@ -71,8 +100,6 @@ Requirement already satisfied: urllib3<1.27,>=1.21.1 in /opt/anaconda3/lib/pytho
 ```bash
 git clone https://github.com/univ-of-utah-marriott-library-apple/jctl.git
 ```
-
-As you can see, we don't really have an install script yet...
 
 <a name="Patch"></a>
 
