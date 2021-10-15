@@ -210,6 +210,36 @@ zoom.us
 patch.py list --pkgs
 ```
 
+For example...
+
+```bash
+$ patch.py list --pkgs
+1password_7_7.4.1_2019.11.18_rcg.pkg
+1password_7_7.4.3_2020.04.07_rcg.pkg
+1password_7_7.4.4_2020.04.09_rcg.pkg
+1password_7_7.5_2020.05.08_rcg.pkg
+1password_7_7.6_2020.07.13_rcg.pkg
+1password_7_7.7_2020.11.17_rcg.pkg
+1password_7_7.8.1_2021.04.16_rcg.pkg
+1password_7_7.8.2_2021.05.10_rcg.pkg
+1password_7_7.8.3_2021.05.21_rcg.pkg
+1password_7_7.8.4_2021.05.27_rcg.pkg
+1password_7_7.8.5_2021.06.02_rcg.pkg
+1password_7_7.8.6_2021.06.16_rcg.pkg
+1password_7_7.8.7_2021.08.13_rcg.pkg
+1password_7_7.8.8_2021.10.04_rcg.pkg
+1password_7_7.8_2021.03.10_rcg.pkg
+1password_7_7.9_2021.10.15_rcg.pkg
+Anaconda3-2021.05-MacOSX-x86_64.pkg
+.
+.
+.
+zotero_5.0.74_2019.09.05_rcg.pkg
+zotero_5.0.87_2020.05.18_rcg.pkg
+zotero_5.0.96_2021.09.20_rcg.pkg
+```
+
+
 ### List All Versions (and associated packages)
 
 ```bash
