@@ -101,6 +101,20 @@ Requirement already satisfied: urllib3<1.27,>=1.21.1 in /opt/anaconda3/lib/pytho
 git clone https://github.com/univ-of-utah-marriott-library-apple/jctl.git
 ```
 
+For example...
+
+```bash
+$$ git clone https://github.com/univ-of-utah-marriott-library-apple/jctl.git
+Cloning into 'jctl'...
+remote: Enumerating objects: 605, done.
+remote: Counting objects: 100% (182/182), done.
+remote: Compressing objects: 100% (94/94), done.
+remote: Total 605 (delta 83), reused 163 (delta 71), pack-reused 423
+Receiving objects: 100% (605/605), 241.45 KiB | 1.42 MiB/s, done.
+Resolving deltas: 100% (290/290), done.
+```
+
+
 <a name="Patch"></a>
 
 ## Patch
