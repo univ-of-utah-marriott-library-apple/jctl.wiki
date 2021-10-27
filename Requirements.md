@@ -2,6 +2,18 @@
 
 The `jctl` module has been tested on macOS 10.14, macOS 10.15, macOS 11, and CentOS 7.
 
+<a name="QuickStart"></a>
+### Quick Start
+For those that want to try `python-jamf` quickly here are some general steps:
+
+ - Install Module & Requirements: `pip3 install jctl --user`
+ - Create an Jamf Pro API User
+ - Enter hostname, username, and password
+ - Test: `conf-python-jamf -t`
+
+For more details on the steps see below...
+
+
 ## Requirements
 
 This is a Python 3 utility that depends on [python-jamf](https://github.com/univ-of-utah-marriott-library-apple/python-jamf). You can not use this utility without `python-jamf` installed first.
@@ -36,7 +48,7 @@ python3
 Change the directory you would like it located in.
 
 #### Install Globally Using pip
-To install python-jamf globally:
+To install `jctl` globally:
 
 ```bash
 sudo pip3 install jctl
