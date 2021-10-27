@@ -4,7 +4,7 @@ The `jctl` module has been tested on macOS 10.14, macOS 10.15, macOS 11, and Cen
 
 <a name="QuickStart"></a>
 ### Quick Start
-For those that want to try `python-jamf` quickly here are some general steps:
+For those that want to try `jctl` quickly here are some general steps:
 
  - Install Module & Requirements: `pip3 install jctl --user`
  - Create an Jamf Pro API User
