@@ -110,6 +110,35 @@ Requirement already satisfied: idna<3,>=2.5 in /opt/anaconda3/lib/python3.8/site
 Requirement already satisfied: urllib3<1.27,>=1.21.1 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (1.26.4)
 ```
 
+## Uninstall
+
+### Package Installer for Python
+
+Uninstalling `jctl` is easy if you installed it via `pip`. `pip` is the **P**ackage **I**nstaller for **P**ython.
+
+To uninstall `jctl` run the following command:
+
+```bash
+pip3 uninstall jctl
+```
+
+`pip` will ask you if you want to remove the repositories.
+
+```bash
+% pip3 uninstall jctl
+Found existing installation: jctl 1.1.11
+Uninstalling jctl-1.1.11:
+  Would remove:
+    /usr/local/bin/jamfconfig
+    /usr/local/bin/jctl
+    /usr/local/bin/patch.py
+    /usr/local/bin/pkgctl
+    /usr/local/bin/setconfig.py
+    /usr/local/lib/python3.10/site-packages/jctl-1.1.11.dist-info/*
+Proceed (Y/n)? Y
+  Successfully uninstalled jctl-1.1.11
+```
+
 ## Patch
 
 Originally, it was a "patch" project that was focused on patch management including installer package management, patch management, including assigning package to patch definition, updating versions, version release branching (i.e. development, testing, production), and scripting and automation.
