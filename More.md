@@ -1,12 +1,7 @@
-### Local Git Repository
+## Development
 
-If you cloned the `jctl` repository to your local system. Simply use Finder or terminal to remove the corresponding parent directory.
+If you would like to contribute to this project, please see the instructions in the [python-jamf repository](https://github.com/univ-of-utah-marriott-library-apple/python-jamf).
 
-```bash
-rm -rf /path/to/jctl_repo
-```
-
-<a name="Contributors"></a>
 ## Contributors
 
 - Sam Forester
