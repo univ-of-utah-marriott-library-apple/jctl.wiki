@@ -1,9 +1,8 @@
-### Tested Operating Systems
+## Tested Operating Systems
 
 The `jctl` module has been tested on macOS 10.14, macOS 10.15, macOS 11, and CentOS 7.
 
-<a name="QuickStart"></a>
-### Quick Start
+## Quick Start
 
 Install globally
 
@@ -34,8 +33,6 @@ python3
 pip3 --version
 ```
 
-<a name="Installation"></a>
-
 ## Installation
 
 In the past, Apple has always pre-installed Python 2 with macOS. And still did come with the release of macOS 10.15 Catalina, but with the announcement of macOS Catalina, Apple also announced that in a “future version of macOS” there will be no pre-installed version of python. Currently, macOS does not include python3 and has never had it pre-installed by Apple.
@@ -52,7 +49,8 @@ python3
 
 Change the directory you would like it located in.
 
-#### Install Globally Using pip
+## Install Globally Using pip
+
 To install `jctl` globally:
 
 ```bash
@@ -88,7 +86,7 @@ You should consider upgrading via the '/usr/local/bin/python -m pip install --up
 
 ```
 
-#### Install for Current User using pip
+## Install for Current User using pip
 
 To install it locally for the current user:
 
@@ -112,15 +110,13 @@ Requirement already satisfied: idna<3,>=2.5 in /opt/anaconda3/lib/python3.8/site
 Requirement already satisfied: urllib3<1.27,>=1.21.1 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (1.26.4)
 ```
 
-<a name="Patch"></a>
-
 ## Patch
 
 Originally, it was a "patch" project that was focused on patch management including installer package management, patch management, including assigning package to patch definition, updating versions, version release branching (i.e. development, testing, production), and scripting and automation.
 
 `patch.py` is a script designed to automate the patching process.
 
-### Getting Help
+## Getting Help
 
 ```bash
 patch.py --help
@@ -131,7 +127,7 @@ patch.py info --help
 patch.py update --help
 ```
 
-### List all Patch Management Title Names
+## List all Patch Management Title Names
 
 ```bash
 patch.py list
@@ -199,9 +195,7 @@ texmaker
 zoom.us
 ```
 
-
-
-### List all Uploaded Packages
+## List all Uploaded Packages
 
 ```bash
 patch.py list --pkgs
@@ -237,7 +231,7 @@ zotero_5.0.96_2021.09.20_rcg.pkg
 ```
 
 
-### List All Versions (and associated packages)
+## List All Versions (and associated packages)
 
 ```bash
 patch.py list --versions <Patch Name>
