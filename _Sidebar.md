@@ -14,7 +14,7 @@
   - [patch.py](./Tools#patch.py)
 - [More](./More)
   - [Contributors](./More#Contributors)
-  - [Resources & Links](./Resources)
+- [Resources & Links](./Resources)
   - [Presentations](./Resources#Presentations)
 - [Release Notes](./Releases)
   - [General Updates](./Releases#GeneralUpdates)
