@@ -49,7 +49,7 @@ python3
 
 Change the directory you would like it located in.
 
-## Install Globally Using pip
+### Install Globally Using pip
 
 To install `jctl` globally:
 
@@ -86,7 +86,7 @@ You should consider upgrading via the '/usr/local/bin/python -m pip install --up
 
 ```
 
-## Install for Current User using pip
+### Install for Current User using pip
 
 To install it locally for the current user:
 
