@@ -448,13 +448,3 @@ patch.py info /PATH/TO/PACKAGE
 patch.py upload /PATH/TO/PACKAGE
 patch.py remove <PACKAGE NAME>
 ```
-<a name="OtherScripts"></a>
-
-## Other Scripts
-
-The following scripts are preliminary scripts to update polcies en masse. Because they are still 0.1, we aren't making docs yet. But here they are if you want to check them out.
-
-* `policy_categories.py`, allows you to change all policy categories at once
-* `policy_packages.py`, allows you to change all policy packages at once
-
-Please see the headers of these scripts for instructions. They aren't exactly normal scripts. This is still 0.1.
