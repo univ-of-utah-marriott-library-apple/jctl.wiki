@@ -4,34 +4,39 @@ The `jctl` module has been tested on macOS 10.14, macOS 10.15, macOS 11, and Cen
 
 <a name="QuickStart"></a>
 ### Quick Start
-For those that want to try `jctl` quickly here are some general steps:
+
+Install globally
+
+ - Install Module & Requirements: `pip3 install jctl`
+ - On your Jamf Pro server create a Jamf Pro API User
+ - Config: `jamfconfig`
+ - Enter hostname, username, and password
+ - Test: `jamfconfig -t`
+
+Install for the current user
 
  - Install Module & Requirements: `pip3 install jctl --user`
- - Create an Jamf Pro API User
+ - On your Jamf Pro server create a Jamf Pro API User
+ - Config: `~/Library/Python/3.8/bin/jamfconfig`
  - Enter hostname, username, and password
- - Test: `conf-python-jamf -t`
+ - Test: `~/Library/Python/3.8/bin/jamfconfig -t`
 
 For more details on the steps see below...
 
-
 ## Requirements
 
-This is a Python 3 utility that depends on [python-jamf](https://github.com/univ-of-utah-marriott-library-apple/python-jamf). You can not use this utility without `python-jamf` installed first.
+[Jamf Pro](https://www.jamf.com/) is a commercial product. This project interacts with Jamf Pro and there's not much use for it without Jamf Pro.
 
-Please make sure you that you have meet these requirments by running the following commands.
+Python3. This project has not been tested with Python 2.7 that comes with macOS. You must install Python3 and make sure it works.
 
 ```bash
 python3
+pip3 --version
 ```
 
-```python
-import jamf
-```
 <a name="Installation"></a>
 
 ## Installation
-
-Change the directory you would like it located in.
 
 In the past, Apple has always pre-installed Python 2 with macOS. And still did come with the release of macOS 10.15 Catalina, but with the announcement of macOS Catalina, Apple also announced that in a “future version of macOS” there will be no pre-installed version of python. Currently, macOS does not include python3 and has never had it pre-installed by Apple.
 
@@ -106,26 +111,6 @@ Requirement already satisfied: chardet<5,>=3.0.2 in /opt/anaconda3/lib/python3.8
 Requirement already satisfied: idna<3,>=2.5 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (2.10)
 Requirement already satisfied: urllib3<1.27,>=1.21.1 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (1.26.4)
 ```
-
-#### Or Cloning Repository
-
-```bash
-git clone https://github.com/univ-of-utah-marriott-library-apple/jctl.git
-```
-
-For example...
-
-```bash
-$ git clone https://github.com/univ-of-utah-marriott-library-apple/jctl.git
-Cloning into 'jctl'...
-remote: Enumerating objects: 605, done.
-remote: Counting objects: 100% (182/182), done.
-remote: Compressing objects: 100% (94/94), done.
-remote: Total 605 (delta 83), reused 163 (delta 71), pack-reused 423
-Receiving objects: 100% (605/605), 241.45 KiB | 1.42 MiB/s, done.
-Resolving deltas: 100% (290/290), done.
-```
-
 
 <a name="Patch"></a>
 
@@ -424,7 +409,7 @@ $ patch.py update --guinea-pig 5.0.96.3 Zotero
 $ patch.py update --stable 5.0.96.3 Zotero
 ```
 
-#### Assign Package to New Patch Defintion Version
+#### Assign Package to New Patch Definition Version
 
 ```bash
 $ patch.py patch.py update --pkg <Patch Version> <Installer Package Name> <Patch Name>
@@ -437,7 +422,6 @@ $ patch.py update --pkg 5.0.96.3 zotero_5.0.96_2021.09.20_rcg.pkg Zotero
 2021-10-15 15:40:45,526:     INFO: __main__ - update_softwaretitle_packages(): updating patch software title: Zotero (370)
 2021-10-15 15:40:46,311:     INFO: __main__ - update_softwaretitle_packages(): succesfully updated: Zotero
 ```
-
 
 ### Modify Patch settings
 
