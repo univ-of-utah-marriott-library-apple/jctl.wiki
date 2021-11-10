@@ -7,7 +7,6 @@
   - [Quick Start](./Installing#quick-start)
   - [Installation](./Installing#installation)
   - [Uninstall](./Installing#Uninstall)
-  - [Patch](./Installing#Patch)
 - [Tools](./Tools)
   - [jctl](./Tools#jctl)
   - [pkgctl](./Tools#pkgctl)
