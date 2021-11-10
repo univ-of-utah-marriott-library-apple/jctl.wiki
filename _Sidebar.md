@@ -3,7 +3,7 @@
 - [Introduction](./Home)
   - [What's python-jamf & jctl](./Home#WhatsPythonjamfJctl)
   - [Getting Help](./Home#GettingHelp)
-- [Requirements](./Requirements)
+- [Installing](./Installing)
   - [Quick Start](./Requirements#QuickStart)
   - [Installation](./Requirements#Installation)
   - [Patch](./Requirements#Patch)
