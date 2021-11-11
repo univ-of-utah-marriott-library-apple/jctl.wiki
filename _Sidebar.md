@@ -12,11 +12,10 @@
   - [pkgctl](./Tools#pkgctl)
   - [jamfconfig](./Tools#jamfconfig)
   - [patch.py](./Tools#patch.py)
-- [More](./More)
-  - [Contributors](./More#Contributors)
 - [Resources & Links](./Resources)
   - [Presentations](./Resources#Presentations)
 - [Release Notes](./Releases)
   - [General Updates](./Releases#GeneralUpdates)
+- [More](./More)
+  - [Contributors](./More#Contributors)
   - [Release Summary](./Releases#ReleaseSummary)
-
