@@ -307,7 +307,7 @@ $ patch.py update --stable 5.0.96.3 Zotero
 #### Assign Package to New Patch Definition Version
 
 ```bash
-$ patch.py patch.py update --pkg <Patch Version> <Installer Package Name> <Patch Name>
+$ patch.py update --pkg <Patch Version> <Installer Package Name> <Patch Name>
 ```
 
 For example...
