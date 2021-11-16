@@ -137,7 +137,6 @@ zotero_5.0.96_2021.09.20_rcg.pkg
 
 ```bash
 patch.py list --versions <Patch Name>
-patch.py list --patches <Patch Name>
 ```
 For example...
 
