@@ -8,17 +8,17 @@ Install globally
 
  - Install Module & Requirements: `pip3 install jctl`
  - On your Jamf Pro server create a Jamf Pro API User
- - Config: `jamfconfig`
+ - Config: `conf-python-jamf`
  - Enter hostname, username, and password
- - Test: `jamfconfig -t`
+ - Test: `conf-python-jamf -t`
 
 Install for the current user
 
  - Install Module & Requirements: `pip3 install jctl --user`
  - On your Jamf Pro server create a Jamf Pro API User
- - Config: `~/Library/Python/3.8/bin/jamfconfig`
+ - Config: `~/Library/Python/3.8/bin/conf-python-jamf`
  - Enter hostname, username, and password
- - Test: `~/Library/Python/3.8/bin/jamfconfig -t`
+ - Test: `~/Library/Python/3.8/bin/conf-python-jamf -t`
 
 For more details on the steps see below...
 
@@ -129,7 +129,7 @@ pip3 uninstall jctl
 Found existing installation: jctl 1.1.11
 Uninstalling jctl-1.1.11:
   Would remove:
-    /usr/local/bin/jamfconfig
+    /usr/local/bin/conf-python-jamf
     /usr/local/bin/jctl
     /usr/local/bin/patch.py
     /usr/local/bin/pkgctl
