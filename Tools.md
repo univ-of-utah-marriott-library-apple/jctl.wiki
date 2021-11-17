@@ -16,7 +16,7 @@ Originally, this project was "patch" and it focused on patch management, includi
 
 Note, that some of the functionality of "patch" is specific to the Marriott Library's environment & usage and will not work properly for other environments. We will need to make functionality generic to work in all environments.
 
-Some of the functionality has been moved to jctl. We are trying to migrate the rest of the functionality and hope to eventually remove the patch.py tool.
+Some of the functionality has been moved to `jctl`. We are trying to migrate the rest of the functionality and hope to eventually remove the `patch.py` tool.
 
 For now, it is still included.
 
