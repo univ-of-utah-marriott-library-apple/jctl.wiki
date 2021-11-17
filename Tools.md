@@ -6,10 +6,6 @@ More coming
 
 More coming
 
-## jamfconfig
-
-More coming
-
 ## Patch
 
 Originally, this project was "patch" and it focused on patch management, including installer package management, patch management, assigning package to patch definition, updating versions, version release branching (i.e. development, testing, production), and scripting and automation.

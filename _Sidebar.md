@@ -10,7 +10,6 @@
 - [Tools](./Tools)
   - [jctl](./Tools#jctl)
   - [pkgctl](./Tools#pkgctl)
-  - [jamfconfig](./Tools#jamfconfig)
   - [patch.py](./Tools#patch.py)
 - [Resources & Links](./Resources)
   - [Presentations](./Resources#Presentations)
