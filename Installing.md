@@ -6,7 +6,7 @@ The `jctl` module has been tested on macOS 10.14, macOS 10.15, macOS 11, and Cen
 
 Install globally
 
- - Install Module & Requirements: `pip3 install jctl`
+ - Install Module & Requirements: `sudo pip3 install jctl`
  - On your Jamf Pro server create a Jamf Pro API User
  - Config: `conf-python-jamf`
  - Enter hostname, username, and password
