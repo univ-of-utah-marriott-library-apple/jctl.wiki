@@ -4,21 +4,13 @@ The `jctl` module has been tested on macOS 10.14, macOS 10.15, macOS 11, and Cen
 
 ## Quick Start
 
-Install globally
+Install
 
  - Install Module & Requirements: `sudo pip3 install jctl`
  - On your Jamf Pro server create a Jamf Pro API User
  - Config: `conf-python-jamf`
  - Enter hostname, username, and password
  - Test: `conf-python-jamf -t`
-
-Install for the current user
-
- - Install Module & Requirements: `pip3 install jctl --user`
- - On your Jamf Pro server create a Jamf Pro API User
- - Config: `~/Library/Python/3.8/bin/conf-python-jamf`
- - Enter hostname, username, and password
- - Test: `~/Library/Python/3.8/bin/conf-python-jamf -t`
 
 For more details on the steps see below...
 
@@ -49,9 +41,9 @@ python3
 
 Change the directory you would like it located in.
 
-### Install Globally Using pip
+### Install Using pip
 
-To install `jctl` globally:
+To install `jctl`:
 
 ```bash
 sudo pip3 install jctl
@@ -84,30 +76,6 @@ WARNING: Running pip as the 'root' user can result in broken permissions and con
 WARNING: You are using pip version 21.2.4; however, version 21.3 is available.
 You should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.
 
-```
-
-### Install for Current User using pip
-
-To install it locally for the current user:
-
-```bash
-pip3 install jctl --user
-```
-
-For example...
-
-```bash
-$ pip3 install jctl --user
-Requirement already satisfied: jctl in /Users/USERNAME/.local/lib/python3.8/site-packages (1.1.11)
-Requirement already satisfied: python-jamf>=0.6.9 in /Users/USERNAME/.local/lib/python3.8/site-packages (from jctl) (0.6.9)
-Requirement already satisfied: keyring>=23.0.0 in /Users/USERNAME/.local/lib/python3.8/site-packages (from python-jamf>=0.6.9->jctl) (23.2.1)
-Requirement already satisfied: requests>=2.24.0 in /opt/anaconda3/lib/python3.8/site-packages (from python-jamf>=0.6.9->jctl) (2.25.1)
-Requirement already satisfied: importlib-metadata>=3.6 in /opt/anaconda3/lib/python3.8/site-packages (from keyring>=23.0.0->python-jamf>=0.6.9->jctl) (3.10.0)
-Requirement already satisfied: zipp>=0.5 in /opt/anaconda3/lib/python3.8/site-packages (from importlib-metadata>=3.6->keyring>=23.0.0->python-jamf>=0.6.9->jctl) (3.4.1)
-Requirement already satisfied: certifi>=2017.4.17 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (2020.12.5)
-Requirement already satisfied: chardet<5,>=3.0.2 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (4.0.0)
-Requirement already satisfied: idna<3,>=2.5 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (2.10)
-Requirement already satisfied: urllib3<1.27,>=1.21.1 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (1.26.4)
 ```
 
 ## Uninstall
