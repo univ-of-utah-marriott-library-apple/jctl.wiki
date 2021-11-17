@@ -14,7 +14,11 @@ More coming
 
 Originally, this project was "patch" and it focused on patch management, including installer package management, patch management, assigning package to patch definition, updating versions, version release branching (i.e. development, testing, production), and scripting and automation.
 
-Some of the functionality has been moved to jctl. We are trying to migrate the rest of the functionality and hope to eventually remove the patch.py tool. For now, it is still included.
+Note, that some of the functionality of "patch" is specific to the Marriott Library's environment & usage and will not work properly for other environments. We will need to make functionality generic to work in all environments.
+
+Some of the functionality has been moved to jctl. We are trying to migrate the rest of the functionality and hope to eventually remove the patch.py tool.
+
+For now, it is still included.
 
 `patch.py` is a script designed to automate the patching process.
 
