@@ -87,13 +87,13 @@ Uninstalling `jctl` is easy if you installed it via `pip`. `pip` is the **P**ack
 To uninstall `jctl` run the following command:
 
 ```bash
-pip3 uninstall jctl
+sudo pip3 uninstall jctl
 ```
 
 `pip` will ask you if you want to remove the repositories.
 
 ```bash
-% pip3 uninstall jctl
+% sudo pip3 uninstall jctl
 Found existing installation: jctl 1.1.11
 Uninstalling jctl-1.1.11:
   Would remove:
