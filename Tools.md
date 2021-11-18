@@ -15,7 +15,7 @@ Why? Because we didn't want to write API's to change all of this data. We wanted
 <a name="<a name="jctlGettingHelp"></a>
 ### Getting Help
 
-To display help use the help command with `jctl` you can enter the following argumentsL
+To display help use the help command with `jctl` you can enter the following arguments:
 
 `jctl --help` or `jctl -h`
 
@@ -204,7 +204,8 @@ Print policy data for a spreadsheet application.
 
 	jctl policies -S spreadsheet
 
-### Jumpstarting a Jamf Pro server
+<a name="<a name="jctlJumpstartJamfProServer"></a>
+### Jumpstarting a Jamf Pro Server
 
 First, let's create a patch software title for Zoom. Unfortunately, I need Zoom's code, 0F9, to do this. I got the code by creating the title with the web interface and then used jctl to print the record details. We plan on automating this eventually.
 
@@ -247,6 +248,7 @@ patch.py info --help
 patch.py update --help
 ```
 
+<a name="PatchListTitleNames"></a>
 ## List all Patch Management Title Names
 
 ```bash
@@ -315,6 +317,7 @@ texmaker
 zoom.us
 ```
 
+<a name="PatchListUploadedPackages"></a>
 ## List all Uploaded Packages
 
 ```bash
@@ -350,7 +353,7 @@ zotero_5.0.87_2020.05.18_rcg.pkg
 zotero_5.0.96_2021.09.20_rcg.pkg
 ```
 
-
+<a name="PatchListVersionsAndPackages"></a>
 ## List All Versions (and associated packages)
 
 ```bash
@@ -482,6 +485,7 @@ zotero_5.0.87_2020.05.18_rcg.pkg
 zotero_5.0.96_2021.09.20_rcg.pkg
 ```
 
+<a name="PatchListVersionsAndPatchPolicy"></a>
 ### List Patch Versions & Patch Policy
 
 ```bash
@@ -500,6 +504,7 @@ $ patch.py patch list --patch Zotero
 5.0.87:  Tech - Test Boxes -  Zotero
 ```
 
+<a name="PatchUpdateVersionsByPatchPolicy"></a>
 ### Update Patch Versions by Patch Policy
 
 ```bash
@@ -522,6 +527,7 @@ $ patch.py update --guinea-pig 5.0.96.3 Zotero
 $ patch.py update --stable 5.0.96.3 Zotero
 ```
 
+<a name="PatchAssignPackageToPatchDef"></a>
 #### Assign Package to New Patch Definition Version
 
 ```bash
