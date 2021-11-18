@@ -1,10 +1,10 @@
 ## jctl
 
-`jctl` is a generic CRUD (create, read, update, delete) utility for Jamf Pro records. `jctl` also includes some functionality aimed for specific record types using -S but for now it's main usage is for CRUD operations. No matter which operation you're performing, the basic syntax is as follows.
+`jctl` is a generic CRUD (create, read, update, delete) utility for Jamf Pro records. `jctl` also includes some functionality aimed for specific record types using `-S` but for now it's main usage is for CRUD operations. No matter which operation you're performing, the basic syntax is as follows.
 
 	jctl <plural_record_type> (-cud) (options)
 
-Without any options, jctl defaults to reading data. You can do one of the other options by specifying -c, -u, or -d. You must specify a record type to work with, and it must be in the plural form. To get the latest list of supported records use `jctl -h`.
+Without any options, `jctl` defaults to reading data. You can do one of the other options by specifying `-c`, `-u`, or `-d`. You must specify a record type to work with, and it must be in the plural form. To get the latest list of supported records use `jctl -h`.
 
 `jctl` is not limited by the following examples. Because `jctl` is generic, these are only some of the things it can do, basically things that we've done ourselves and written down so we don't have to figure it out again.
 
