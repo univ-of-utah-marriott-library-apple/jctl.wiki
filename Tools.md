@@ -2,9 +2,7 @@
 
 `jctl` is a generic CRUD (create, read, update, delete) utility for Jamf Pro records. `jctl` also includes some functionality aimed for specific record types using -S but for now it's main usage is for CRUD operations. No matter which operation you're performing, the basic syntax is as follows.
 
-```
-jctl <plural_record_type> (-cud) (options)
-```
+	jctl <plural_record_type> (-cud) (options)
 
 Without any options, jctl defaults to reading data. You can do one of the other options by specifying -c, -u, or -d. You must specify a record type to work with, and it must be in the plural form. To get the latest list of supported records use `jctl -h`.
 
@@ -18,35 +16,35 @@ Why? Because we didn't want to write API's to change all of this data. We wanted
 
 To print the names of all records of a specific type just specify the record type. The following command will print the names of all computer records.
 
-   jctl computers
+	jctl computers
 
 To print the name of just one record, you search by name (`-n`) or id (`-i`).
 
-   jctl computers -n mac_pro
+	jctl computers -n mac_pro
 
-   jctl computers -i 14
+	jctl computers -i 14
 
 To filter records by regular expression use `-r`.
 
-   jctl computers -r "^mac\d"
+	jctl computers -r "^mac\d"
 
 To print all of the data add `-l` (for long).
 
-   jctl computers -r "^mac\d" -l
+	jctl computers -r "^mac\d" -l
 
 To search for a specific value in a record use `-s`.
 
-   jctl policies -s self_service/self_service_icon==None
+	jctl policies -s self_service/self_service_icon==None
 
 Search operators include ==, !=, and ~= (for regular expression search).
 
 To print specific values use `-p`.
 
-   jctl policies -p self_service/self_service_icon
+	jctl policies -p self_service/self_service_icon
 
 Print the policy name, category, and other trigger (as json).
 
-    jctl policies -p general/name -p general/category/name -p general/trigger_other -j
+	 jctl policies -p general/name -p general/category/name -p general/trigger_other -j
 
 Find all policies that are run at startup
 
@@ -62,7 +60,7 @@ To create a record you have to specify a name. Some record types require more da
 
 Create a blank policy.
 
-    jctl policies -c "install zoom"
+	 jctl policies -c "install zoom"
 
 ### Update
 
@@ -70,31 +68,31 @@ Updating can be tricky. We haven't tested every scenario, but we have run into p
 
 This sets the package filename (category needs to be set to blank for "No category assigned" or else it errors).
 
-   jctl packages -n zoom.pkg -u filename=zoom.pkg -u category=''
+	jctl packages -n zoom.pkg -u filename=zoom.pkg -u category=''
 
 Create a blank policy.
 
-    jctl policies -c "install zoom"
+	 jctl policies -c "install zoom"
 
 This adds the package to a policy that doesn't have packages set up yet.
 
-   jctl policies -r "install zoom" -u package_configuration/packages="{'package': {'name': 'zoom.pkg', 'action': 'Install'}}"
+	jctl policies -r "install zoom" -u package_configuration/packages="{'package': {'name': 'zoom.pkg', 'action': 'Install'}}"
 
 You can remove packages from all policies that match the regular expression "install zoom".
 
-    jctl policies -r "install zoom" -u package_configuration/packages="{}"
+	 jctl policies -r "install zoom" -u package_configuration/packages="{}"
 
 If a package is already set, it can be changed like the following.
 
-    jctl policies -r "install zoom" -u package_configuration/packages/package/name=zoom.pkg
+	 jctl policies -r "install zoom" -u package_configuration/packages/package/name=zoom.pkg
 
 Update a policy computer group.
 
-    jctl policies -p general/name -p scope -s scope/computer_groups==None -s scope/departments==None -s scope/all_computers==false -s scope/computers==None -u scope/computer_groups="{'computer_group': {'id': '872', 'name': 'Students'}}"
+	 jctl policies -p general/name -p scope -s scope/computer_groups==None -s scope/departments==None -s scope/all_computers==false -s scope/computers==None -u scope/computer_groups="{'computer_group': {'id': '872', 'name': 'Students'}}"
 
 Change a policy self service description.
 
-        jctl policies -n "Install Brave" -u self_service/self_service_description="Brave 901.15.99"
+		  jctl policies -n "Install Brave" -u self_service/self_service_description="Brave 901.15.99"
 
 ### Delete
 
@@ -112,11 +110,11 @@ Subcommands are specific to certain record types.
 
 Print a script (named msupdate.sh).
 
-    jctl scripts -n msupdate.sh -p script_contents
+	 jctl scripts -n msupdate.sh -p script_contents
 
 Print a script that looks good (named msupdate.sh).
 
-    jctl scripts -n msupdate.sh -S script_contents
+	 jctl scripts -n msupdate.sh -S script_contents
 
 Show the policies, patch policies, and computer groups that a package is referenced by.
 
@@ -128,24 +126,24 @@ Print a csv file with computers on one axis, and all apps and their versions on 
 
 Show the patch policies for each patch software title.  It lists patch software titles, followed by policies.
 
-    jctl patchsoftwaretitles -S patchpolicies
+	 jctl patchsoftwaretitles -S patchpolicies
 
 View PatchSoftwareTitles packages.
 
-    jctl patchsoftwaretitles -S packages
+	 jctl patchsoftwaretitles -S packages
 
 Set the package for a version.
 
-    jctl patchsoftwaretitles -S set_package_for_version
+	 jctl patchsoftwaretitles -S set_package_for_version
 
 Match PatchSoftwareTitles definition versions with packages named that fit the regex
 ".*<name>-<version>.pkg".
 
-    jctl patchsoftwaretitles -S set_all_packages
+	 jctl patchsoftwaretitles -S set_all_packages
 
 Set a version for PatchPoliciy.
 
-    jctl patchpolicies -r Zoom -S set_version 5.6
+	 jctl patchpolicies -r Zoom -S set_version 5.6
 
 Print policy data as csv/tsv for a spreadsheet application.
 
@@ -408,16 +406,16 @@ $ patch.py list --version Zotero
  5.0.12:  -
  5.0.11:  -
  5.0.10:  -
- 5.0.9:   -
- 5.0.8:   -
- 5.0.7:   -
- 5.0.6:   -
- 5.0.5:   -
- 5.0.4:   -
- 5.0.3:   -
- 5.0.2:   -
- 5.0.1:   -
- 5.0:    -
+ 5.0.9:	-
+ 5.0.8:	-
+ 5.0.7:	-
+ 5.0.6:	-
+ 5.0.5:	-
+ 5.0.4:	-
+ 5.0.3:	-
+ 5.0.2:	-
+ 5.0.1:	-
+ 5.0:	 -
 ```
 
 And example...
@@ -479,8 +477,8 @@ For example...
 
 ```bash
 $ patch.py update --pkg 5.0.96.3 zotero_5.0.96_2021.09.20_rcg.pkg Zotero
-2021-10-15 15:40:45,526:     INFO: __main__ - update_softwaretitle_packages(): updating patch software title: Zotero (370)
-2021-10-15 15:40:46,311:     INFO: __main__ - update_softwaretitle_packages(): succesfully updated: Zotero
+2021-10-15 15:40:45,526:	  INFO: __main__ - update_softwaretitle_packages(): updating patch software title: Zotero (370)
+2021-10-15 15:40:46,311:	  INFO: __main__ - update_softwaretitle_packages(): succesfully updated: Zotero
 ```
 
 ### Modify Patch settings
