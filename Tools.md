@@ -44,7 +44,7 @@ To print specific values use `-p`.
 
 Print the policy name, category, and other trigger (as json).
 
-	 jctl policies -p general/name -p general/category/name -p general/trigger_other -j
+	jctl policies -p general/name -p general/category/name -p general/trigger_other -j
 
 Find all policies that are run at startup
 
@@ -72,7 +72,7 @@ This sets the package filename (category needs to be set to blank for "No catego
 
 Create a blank policy.
 
-	 jctl policies -c "install zoom"
+	jctl policies -c "install zoom"
 
 This adds the package to a policy that doesn't have packages set up yet.
 
@@ -80,19 +80,19 @@ This adds the package to a policy that doesn't have packages set up yet.
 
 You can remove packages from all policies that match the regular expression "install zoom".
 
-	 jctl policies -r "install zoom" -u package_configuration/packages="{}"
+	jctl policies -r "install zoom" -u package_configuration/packages="{}"
 
 If a package is already set, it can be changed like the following.
 
-	 jctl policies -r "install zoom" -u package_configuration/packages/package/name=zoom.pkg
+	jctl policies -r "install zoom" -u package_configuration/packages/package/name=zoom.pkg
 
 Update a policy computer group.
 
-	 jctl policies -p general/name -p scope -s scope/computer_groups==None -s scope/departments==None -s scope/all_computers==false -s scope/computers==None -u scope/computer_groups="{'computer_group': {'id': '872', 'name': 'Students'}}"
+	jctl policies -p general/name -p scope -s scope/computer_groups==None -s scope/departments==None -s scope/all_computers==false -s scope/computers==None -u scope/computer_groups="{'computer_group': {'id': '872', 'name': 'Students'}}"
 
 Change a policy self service description.
 
-		  jctl policies -n "Install Brave" -u self_service/self_service_description="Brave 901.15.99"
+	jctl policies -n "Install Brave" -u self_service/self_service_description="Brave 901.15.99"
 
 ### Delete
 
