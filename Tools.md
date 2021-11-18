@@ -122,7 +122,7 @@ Show the policies, patch policies, and computer groups that a package is referen
 
 Print a csv file with computers on one axis, and all apps and their versions on the other axis.
 
-	jctl computers -S apps"
+	jctl computers -S apps
 
 Show the patch policies for each patch software title.  It lists patch software titles, followed by policies.
 
