@@ -145,7 +145,7 @@ Set a version for PatchPoliciy.
 
 	 jctl patchpolicies -r Zoom -S set_version 5.6
 
-Print policy data as csv/tsv for a spreadsheet application.
+Print policy data for a spreadsheet application.
 
 	jctl policies -S spreadsheet
 	
@@ -162,8 +162,6 @@ Because I'm modifying the server, it will ask for confirmation first.
 Let's create some package records for Zoom. I need to print the versions for Zoom and use those in my package names (for the naming convention).
 
 	jctl patchsoftwaretitles -r Zoom -p
-
-
 
 ## pkgctl
 
