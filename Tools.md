@@ -63,7 +63,7 @@ optional arguments:
 
 The help command is a Command Prompt command that's used to provide more information on on the `jtcl` command. You can use the help command at any time to learn more about a command's usage and syntax, like which options are available and how to actually structure the command to use its various options.
 
-<a name="<a name="jctlRead"></a>
+<a name="jctlRead"></a>
 ### Read (default)
 
 To print the names of all records of a specific type just specify the record type. The following command will print the names of all computer records.
@@ -106,7 +106,7 @@ View all of the policy self service descriptions.
 
 	jctl policies -p general/name -p self_service/self_service_description -j
 
-<a name="<a name="jctlCreate"></a>
+<a name="jctlCreate"></a>
 ### Create
 
 To create a record you have to specify a name. Some record types require more data, and we haven't solved that problem yet.
@@ -115,7 +115,7 @@ Create a blank policy.
 
 	 jctl policies -c "install zoom"
 
-<a name="<a name="jctlUpdate"></a>
+<a name="jctlUpdate"></a>
 ### Update
 
 Updating can be tricky. We haven't tested every scenario, but we have run into problems when a list of items doesn't exist. For example, if a policy doesn't have any packages configured, you can't just add a package. Here's a workflow.
@@ -148,7 +148,7 @@ Change a policy self service description.
 
 	jctl policies -n "Install Brave" -u self_service/self_service_description="Brave 901.15.99"
 
-<a name="<a name="jctlDelete"></a>
+<a name="jctlDelete"></a>
 ### Delete
 
 Warning, moments after this feature was added a Jamf Pro server had to be restored from backup (in excitement someone forgot to add the `-C dev_server.plist` option). If you don't filter, `-d` will delete all records of the specified type. Since the feature was added a confirmation was also added. It can be bypassed with the intentionally long flag `--use-the-force-luke` and an additional delay and warning can be bypassed by adding `--quiet-as-a-mouse`. You have been warned.
@@ -204,7 +204,7 @@ Print policy data for a spreadsheet application.
 
 	jctl policies -S spreadsheet
 
-<a name="<a name="jctlJumpstartJamfProServer"></a>
+<a name="jctlJumpstartJamfProServer"></a>
 ### Jumpstarting a Jamf Pro Server
 
 First, let's create a patch software title for Zoom. Unfortunately, I need Zoom's code, 0F9, to do this. I got the code by creating the title with the web interface and then used jctl to print the record details. We plan on automating this eventually.
