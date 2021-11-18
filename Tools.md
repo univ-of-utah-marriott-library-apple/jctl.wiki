@@ -116,7 +116,7 @@ Print a script that looks good (named msupdate.sh).
 
 	 jctl scripts -n msupdate.sh -S script_contents
 
-Show the policies, patch policies, and computer groups that a package is referenced by.
+Show the policies, patch policies, and computer groups that a package is referenced by. NOTE: because this command download a lot data from the server, it takes a long time before anything is shown.
 
 	jctl packages -S usage
 
