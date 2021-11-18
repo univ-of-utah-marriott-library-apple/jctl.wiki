@@ -23,7 +23,7 @@
   	  - [List Versions & Packages](./Tools#PatchListVersionsAndPackages)
   	  - [List Versions & Patch Policy](./Tools#PatchListVersionsAndPatchPolicy)
   	  - [Update Versions by Policy](./Tools#PatchUpdateVersionsByPatchPolicy)
-  	  - [Assign Package to Def Version](./Tools#PatchAssignPackageToPatchDef)
+  	  - [Assign Pkg to Def Version](./Tools#PatchAssignPackageToPatchDef)
 - [Resources & Links](./Resources)
   - [Presentations](./Resources#Presentations)
 - [Release Notes](./Releases)
