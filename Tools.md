@@ -12,6 +12,58 @@ All of the following examples were created by running `jctl <record_type>`, find
 
 Why? Because we didn't want to write API's to change all of this data. We wanted it to be completely generic so that you aren't limited by our API. Yes, this exposes all of the guts of Jamf Pro to you, but we think we've done it in a way that is digestable (as opposed to using `curl` or something else).
 
+<a name="<a name="jctlGettingHelp"></a>
+### Getting Help
+
+To display help use the help command with `jctl` you can enter the following argumentsL
+
+`jctl --help` or `jctl -h`
+
+For example..
+
+```bash
+ jctl --help
+usage: jctl [-h] [-C CONFIG] [-v] [-n [NAME [NAME ...]]] [-r [REGEX [REGEX ...]]] [-i [ID [ID ...]]] [-s SEARCHPATH] [-l] [-j] [--quiet-as-a-mouse] [-p PATH] [-d] [-c [CREATE [CREATE ...]]] [-u UPDATE] [--use-the-force-luke] [--andele-andele] [-S SUB_COMMAND [SUB_COMMAND ...]]
+            [record]
+
+positional arguments:
+  record                Valid Jamf Records are: advancedcomputersearches, advancedmobiledevicesearches, advancedusersearches, buildings, byoprofiles, categories, classes, computerconfigurations, computerextensionattributes, computergroups, computerreports, computers, departments,
+                        directorybindings, diskencryptionconfigurations, distributionpoints, dockitems, ebooks, ibeacons, jsonwebtokenconfigurations, ldapservers, macapplications, managedpreferenceprofiles, mobiledeviceapplications, mobiledevicecommands,
+                        mobiledeviceconfigurationprofiles, mobiledeviceenrollmentprofiles, mobiledeviceextensionattributes, mobiledeviceinvitations, mobiledeviceprovisioningprofiles, mobiledevices, netbootservers, networksegments, osxconfigurationprofiles, packages,
+                        patchexternalsources, patchinternalsources, patchpolicies, patchsoftwaretitles, peripherals, peripheraltypes, policies, printers, removablemacaddresses, scripts, sites, softwareupdateservers, userextensionattributes, usergroups, users, vppaccounts,
+                        vppassignments, vppinvitations, webhooks
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -C CONFIG, --config CONFIG
+                        path to config file
+  -v, --version         print version and exit
+  -n [NAME [NAME ...]], --name [NAME [NAME ...]]
+                        Search for exact name match
+  -r [REGEX [REGEX ...]], --regex [REGEX [REGEX ...]]
+                        Search for regular expression matches
+  -i [ID [ID ...]], --id [ID [ID ...]]
+                        Search for id matches
+  -s SEARCHPATH, --searchpath SEARCHPATH
+                        Search for a path (e.g. '-p general,id==152'
+  -l, --long            List long format
+  -j, --json            Print json (for pretty pipe to `prettier --parser json`)
+  --quiet-as-a-mouse    Don't print anything
+  -p PATH, --path PATH  Print out path (e.g. '-p general -p serial_number')
+  -d, --delete          Delete jamf record
+  -c [CREATE [CREATE ...]], --create [CREATE [CREATE ...]]
+                        Create jamf record (e.g. '-n <rec_name> [other]')
+  -u UPDATE, --update UPDATE
+                        Update jamf record (e.g. '-u general={} -u name=123')
+  --use-the-force-luke  Don't ask to delete. DANGER! This can delete everything!
+  --andele-andele       Don't pause 3 seconds when updating or deleting without confirmation. DANGER! This can delete everything FAST!
+  -S SUB_COMMAND [SUB_COMMAND ...], --sub-command SUB_COMMAND [SUB_COMMAND ...]
+                        Execute subcommand for record
+```
+
+The help command is a Command Prompt command that's used to provide more information on on the `jtcl` command. You can use the help command at any time to learn more about a command's usage and syntax, like which options are available and how to actually structure the command to use its various options.
+
+<a name="<a name="jctlRead"></a>
 ### Read (default)
 
 To print the names of all records of a specific type just specify the record type. The following command will print the names of all computer records.
@@ -54,6 +106,7 @@ View all of the policy self service descriptions.
 
 	jctl policies -p general/name -p self_service/self_service_description -j
 
+<a name="<a name="jctlCreate"></a>
 ### Create
 
 To create a record you have to specify a name. Some record types require more data, and we haven't solved that problem yet.
@@ -62,6 +115,7 @@ Create a blank policy.
 
 	 jctl policies -c "install zoom"
 
+<a name="<a name="jctlUpdate"></a>
 ### Update
 
 Updating can be tricky. We haven't tested every scenario, but we have run into problems when a list of items doesn't exist. For example, if a policy doesn't have any packages configured, you can't just add a package. Here's a workflow.
@@ -94,6 +148,7 @@ Change a policy self service description.
 
 	jctl policies -n "Install Brave" -u self_service/self_service_description="Brave 901.15.99"
 
+<a name="<a name="jctlDelete"></a>
 ### Delete
 
 Warning, moments after this feature was added a Jamf Pro server had to be restored from backup (in excitement someone forgot to add the `-C dev_server.plist` option). If you don't filter, `-d` will delete all records of the specified type. Since the feature was added a confirmation was also added. It can be bypassed with the intentionally long flag `--use-the-force-luke` and an additional delay and warning can be bypassed by adding `--quiet-as-a-mouse`. You have been warned.
@@ -148,7 +203,7 @@ Set a version for PatchPoliciy.
 Print policy data for a spreadsheet application.
 
 	jctl policies -S spreadsheet
-	
+
 ### Jumpstarting a Jamf Pro server
 
 First, let's create a patch software title for Zoom. Unfortunately, I need Zoom's code, 0F9, to do this. I got the code by creating the title with the web interface and then used jctl to print the record details. We plan on automating this eventually.
@@ -167,6 +222,7 @@ Let's create some package records for Zoom. I need to print the versions for Zoo
 
 More coming
 
+<a name="Patch"></a>
 ## Patch
 
 Originally, this project was "patch" and it focused on patch management, including installer package management, patch management, assigning package to patch definition, updating versions, version release branching (i.e. development, testing, production), and scripting and automation.
@@ -179,6 +235,7 @@ For now, it is still included.
 
 `patch.py` is a script designed to automate the patching process.
 
+<a name="PatchGettingHelp"></a>
 ## Getting Help
 
 ```bash
