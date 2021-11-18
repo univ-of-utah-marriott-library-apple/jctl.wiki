@@ -12,7 +12,7 @@ All of the following examples were created by running `jctl <record_type>`, find
 
 Why? Because we didn't want to write API's to change all of this data. We wanted it to be completely generic so that you aren't limited by our API. Yes, this exposes all of the guts of Jamf Pro to you, but we think we've done it in a way that is digestable (as opposed to using `curl` or something else).
 
-<a name="<a name="jctlGettingHelp"></a>
+<a name="jctlGettingHelp"></a>
 ### Getting Help
 
 To display help use the help command with `jctl` you can enter the following arguments:
