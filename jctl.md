@@ -8,7 +8,7 @@ Without any options, `jctl` defaults to reading data. You can do one of the othe
 
 `jctl` is not limited by the following examples. Because `jctl` is generic, these are only some of the things it can do, basically things that we've done ourselves and written down so we don't have to figure it out again.
 
-## jctl Workflow
+## The jctl Workflow
 
 All of the following examples were created by running `jctl <record_type>`, finding a record, printing the long form of the record `jctl <record_type> -n <name> -l`, and then finding the specific data that we wanted to work with. This is kind of the intended workflow.
 
