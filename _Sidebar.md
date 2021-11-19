@@ -8,7 +8,7 @@
   - [Uninstalling](./Installing#Uninstalling)
 - [jctl](./jctl)
   - [Getting Help](./jctl#getting-help)
-  - [The jctl Workflow](./the-jctl#jctl-workflow)
+  - [The jctl Workflow](./jctl#the-jctl-workflow)
   - [Read](./jctl#read)
   - [Create](./jctl#create)
   - [Update](./jctl#update)
