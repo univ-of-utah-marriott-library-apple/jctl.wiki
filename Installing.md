@@ -32,3 +32,13 @@ Uninstalling jctl-1.1.13:
 Proceed (Y/n)? y
   Successfully uninstalled jctl-1.1.13
 ```
+
+## Custom Preferences
+
+You configure your server, username, and password with [conf-python-jamf](https://github.com/univ-of-utah-marriott-library-apple/python-jamf/wiki/Installing#configure). If you copy the preferences to a different location, you can manually tell `jctl` to use the custom location with `-C`.
+
+This will look in the current folder for a file named "localhost.plist" and use the server and username stored in that file. It will use that server and username to look in the Keychain for the password.
+
+```
+jctl -C localhost.plist computers
+```
