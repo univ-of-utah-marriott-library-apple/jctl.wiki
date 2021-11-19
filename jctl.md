@@ -151,7 +151,9 @@ Change a policy self service description.
 
 ## Delete
 
-Warning, moments after this feature was added a Jamf Pro server had to be restored from backup (in excitement someone forgot to add the `-C dev_server.plist` option). If you don't filter, `-d` will delete all records of the specified type. Since the feature was added a confirmation was also added. It can be bypassed with the intentionally long flag `--use-the-force-luke` and an additional delay and warning can be bypassed by adding `--quiet-as-a-mouse`. You have been warned.
+Warning, moments after this feature was added a Jamf Pro server had to be restored from backup (in excitement someone forgot to add the `-C dev_server.plist` option). If you don't filter, `-d` will delete all records of the specified type. Since the feature was added a confirmation was also added. It can be bypassed with the intentionally long flag `--use-the-force-luke` and an additional warning can be bypassed by adding `--quiet-as-a-mouse` and a delay can be bypassed by adding `--andele-andele`. These flags are really only for scripts and so they're intentionally long and have no shortcuts. I hope you script doesn't have any bugs. You have been warned.
+
+This will delete all computers after asking for confirmation.
 
 	jctl computers -d
 
