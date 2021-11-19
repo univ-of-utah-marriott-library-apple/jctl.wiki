@@ -8,9 +8,11 @@ Without any options, `jctl` defaults to reading data. You can do one of the othe
 
 `jctl` is not limited by the following examples. Because `jctl` is generic, these are only some of the things it can do, basically things that we've done ourselves and written down so we don't have to figure it out again.
 
+## jctl Workflow
+
 All of the following examples were created by running `jctl <record_type>`, finding a record, printing the long form of the record `jctl <record_type> -n <name> -l`, and then finding the specific data that we wanted to work with. This is kind of the intended workflow.
 
-Why? Because we didn't want to write API's to change all of this data. We wanted it to be completely generic so that you aren't limited by our API. Yes, this exposes all of the guts of Jamf Pro to you, but we think we've done it in a way that is digestable (as opposed to using `curl` or something else).
+Why? Because we didn't want to write API's to change all of this data. We wanted it to be completely generic so that you aren't limited by an API that depends on us writing and maintaining. Yes, this exposes all of the guts of Jamf Pro to you, but we think we've done it in a way that can be digested (as opposed to doing this with `curl` or something else).
 
 ### Getting Help
 
