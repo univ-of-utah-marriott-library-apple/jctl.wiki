@@ -231,3 +231,7 @@ Set a version for PatchPoliciy.
 Print policy data for a spreadsheet application.
 
 	jctl policies -S spreadsheet
+
+## Jumpstarting a Jamf Pro Server
+
+The `pkgctl` page shows some examples using `jctl` to [jumpstart a Jamf Pro server](https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/jctl#jumpstarting-a-jamf-pro-server).
