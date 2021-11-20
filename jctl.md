@@ -17,7 +17,7 @@ To display help use the help command with `jctl` you can enter the following arg
 For example..
 
 ```
-ctl -h
+jctl -h
 usage: jctl [-h] [-c [CREATE ...]] [-u UPDATE] [-d]
             [-S SUB_COMMAND [SUB_COMMAND ...]] [-n [NAME ...]] [-i [ID ...]]
             [-r [REGEX ...]] [-s SEARCHPATH] [-l] [-p PATH] [-j]
