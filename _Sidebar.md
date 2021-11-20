@@ -9,7 +9,7 @@
   - [Custom Preferences](./Installing#custom-preferences)
 - [jctl](./jctl)
   - [Introduction](./jctl#introduction)
-  - [Getting Help](./jctl#getting-help)
+  - [Getting Help](./jctl#help)
   - [The jctl Workflow](./jctl#the-jctl-workflow)
   - [Read](./jctl#read)
   - [Create](./jctl#create)
