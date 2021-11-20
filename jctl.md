@@ -16,7 +16,7 @@ To display help use the help command with `jctl` you can enter the following arg
 
 For example..
 
-```bash
+```
 ctl -h
 usage: jctl [-h] [-c [CREATE ...]] [-u UPDATE] [-d]
             [-S SUB_COMMAND [SUB_COMMAND ...]] [-n [NAME ...]] [-i [ID ...]]
@@ -83,8 +83,6 @@ optional arguments:
                         without confirmation. DANGER! This can delete
                         everything FAST!
 ```
-
-The help command is a Command Prompt command that's used to provide more information on on the `jtcl` command. You can use the help command at any time to learn more about a command's usage and syntax, like which options are available and how to actually structure the command to use its various options.
 
 ## The jctl Workflow
 
