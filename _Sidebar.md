@@ -17,7 +17,7 @@
   - [Delete](./jctl#delete)
   - [Subcommands](./jctl#subcommands)
 - [pkgctl](./pkgctl#pkgctl)
-  - [Jumpstarting a Jamf Pro Server](./jctl#jumpstarting-a-jamf-pro-server)
+  - [Jumpstarting a Jamf Pro Server](./pkgctl#jumpstarting-a-jamf-pro-server)
 - [patch.py](./patch.py#patch.py)
   - [Help](./patch.py#PatchGettingHelp)
   - [List Title Names](./patch.py#PatchListTitleNames)
