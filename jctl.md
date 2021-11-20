@@ -17,43 +17,71 @@ To display help use the help command with `jctl` you can enter the following arg
 For example..
 
 ```bash
- jctl --help
-usage: jctl [-h] [-C CONFIG] [-v] [-n [NAME [NAME ...]]] [-r [REGEX [REGEX ...]]] [-i [ID [ID ...]]] [-s SEARCHPATH] [-l] [-j] [--quiet-as-a-mouse] [-p PATH] [-d] [-c [CREATE [CREATE ...]]] [-u UPDATE] [--use-the-force-luke] [--andele-andele] [-S SUB_COMMAND [SUB_COMMAND ...]]
+ctl -h
+usage: jctl [-h] [-c [CREATE ...]] [-u UPDATE] [-d]
+            [-S SUB_COMMAND [SUB_COMMAND ...]] [-n [NAME ...]] [-i [ID ...]]
+            [-r [REGEX ...]] [-s SEARCHPATH] [-l] [-p PATH] [-j]
+            [--quiet-as-a-mouse] [-C CONFIG] [-v] [--use-the-force-luke]
+            [--andele-andele]
             [record]
 
 positional arguments:
-  record                Valid Jamf Records are: advancedcomputersearches, advancedmobiledevicesearches, advancedusersearches, buildings, byoprofiles, categories, classes, computerconfigurations, computerextensionattributes, computergroups, computerreports, computers, departments,
-                        directorybindings, diskencryptionconfigurations, distributionpoints, dockitems, ebooks, ibeacons, jsonwebtokenconfigurations, ldapservers, macapplications, managedpreferenceprofiles, mobiledeviceapplications, mobiledevicecommands,
-                        mobiledeviceconfigurationprofiles, mobiledeviceenrollmentprofiles, mobiledeviceextensionattributes, mobiledeviceinvitations, mobiledeviceprovisioningprofiles, mobiledevices, netbootservers, networksegments, osxconfigurationprofiles, packages,
-                        patchexternalsources, patchinternalsources, patchpolicies, patchsoftwaretitles, peripherals, peripheraltypes, policies, printers, removablemacaddresses, scripts, sites, softwareupdateservers, userextensionattributes, usergroups, users, vppaccounts,
-                        vppassignments, vppinvitations, webhooks
+  record                Valid Jamf Records are: advancedcomputersearches,
+                        advancedmobiledevicesearches, advancedusersearches,
+                        buildings, byoprofiles, categories, classes,
+                        computerconfigurations, computerextensionattributes,
+                        computergroups, computerreports, computers,
+                        departments, directorybindings,
+                        diskencryptionconfigurations, distributionpoints,
+                        dockitems, ebooks, ibeacons,
+                        jsonwebtokenconfigurations, ldapservers,
+                        macapplications, managedpreferenceprofiles,
+                        mobiledeviceapplications, mobiledevicecommands,
+                        mobiledeviceconfigurationprofiles,
+                        mobiledeviceenrollmentprofiles,
+                        mobiledeviceextensionattributes,
+                        mobiledeviceinvitations,
+                        mobiledeviceprovisioningprofiles, mobiledevices,
+                        netbootservers, networksegments,
+                        osxconfigurationprofiles, packages,
+                        patchexternalsources, patchinternalsources,
+                        patchpolicies, patchsoftwaretitles, peripherals,
+                        peripheraltypes, policies, printers,
+                        removablemacaddresses, scripts, sites,
+                        softwareupdateservers, userextensionattributes,
+                        usergroups, users, vppaccounts, vppassignments,
+                        vppinvitations, webhooks
 
 optional arguments:
   -h, --help            show this help message and exit
-  -C CONFIG, --config CONFIG
-                        path to config file
-  -v, --version         print version and exit
-  -n [NAME [NAME ...]], --name [NAME [NAME ...]]
-                        Search for exact name match
-  -r [REGEX [REGEX ...]], --regex [REGEX [REGEX ...]]
-                        Search for regular expression matches
-  -i [ID [ID ...]], --id [ID [ID ...]]
-                        Search for id matches
-  -s SEARCHPATH, --searchpath SEARCHPATH
-                        Search for a path (e.g. '-p general,id==152'
-  -l, --long            List long format
-  -j, --json            Print json (for pretty pipe to `prettier --parser json`)
-  --quiet-as-a-mouse    Don't print anything
-  -p PATH, --path PATH  Print out path (e.g. '-p general -p serial_number')
-  -d, --delete          Delete jamf record
-  -c [CREATE [CREATE ...]], --create [CREATE [CREATE ...]]
+  -c [CREATE ...], --create [CREATE ...]
                         Create jamf record (e.g. '-n <rec_name> [other]')
   -u UPDATE, --update UPDATE
                         Update jamf record (e.g. '-u general={} -u name=123')
-  --use-the-force-luke  Don't ask to delete. DANGER! This can delete everything!
-  --andele-andele       Don't pause 3 seconds when updating or deleting without confirmation. DANGER! This can delete everything FAST!
+  -d, --delete          Delete jamf record
   -S SUB_COMMAND [SUB_COMMAND ...], --sub-command SUB_COMMAND [SUB_COMMAND ...]
                         Execute subcommand for record
+  -n [NAME ...], --name [NAME ...]
+                        Search for exact name match
+  -i [ID ...], --id [ID ...]
+                        Search for id matches
+  -r [REGEX ...], --regex [REGEX ...]
+                        Search for regular expression matches
+  -s SEARCHPATH, --searchpath SEARCHPATH
+                        Search for a path (e.g. '-s general/id==152'
+  -l, --long            List long format
+  -p PATH, --path PATH  Print out path (e.g. '-p general -p serial_number')
+  -j, --json            Print json (for pretty pipe to `prettier --parser
+                        json`)
+  --quiet-as-a-mouse    Don't print anything
+  -C CONFIG, --config CONFIG
+                        path to config file
+  -v, --version         print version and exit
+  --use-the-force-luke  Don't ask to delete. DANGER! This can delete
+                        everything!
+  --andele-andele       Don't pause 3 seconds when updating or deleting
+                        without confirmation. DANGER! This can delete
+                        everything FAST!
 ```
 
 The help command is a Command Prompt command that's used to provide more information on on the `jtcl` command. You can use the help command at any time to learn more about a command's usage and syntax, like which options are available and how to actually structure the command to use its various options.
