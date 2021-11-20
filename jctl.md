@@ -8,7 +8,7 @@ Without any options, `jctl` defaults to reading data. You can do one of the othe
 
 `jctl` is not limited by the following examples. Because `jctl` is generic, these are only some of the things it can do, basically things that we've done ourselves and written down so we don't have to figure it out again.
 
-## Help
+## Getting Help
 
 To display help use the help command with `jctl` you can enter the following arguments:
 
