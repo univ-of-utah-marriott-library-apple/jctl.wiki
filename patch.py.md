@@ -1,16 +1,15 @@
 ## Patch
 
+`patch.py` is a script designed to automate the patching process.
+
+Note: most of this tool has been deprecated and replaced with various jctl subcommands. Also, the package upload functionality quit working around Jamf Pro 10.28.0. Please see [jamf-upload](https://github.com/grahampugh/jamf-upload) for a replacement.
+
 Originally, this project was "patch" and it focused on patch management, including installer package management, patch management, assigning package to patch definition, updating versions, version release branching (i.e. development, testing, production), and scripting and automation.
 
-Note, that some of the functionality of "patch" is specific to the Marriott Library's environment & usage and will not work properly for other environments. We will need to make functionality generic to work in all environments.
-
-Some of the functionality has been moved to `jctl`. We are trying to migrate the rest of the functionality and hope to eventually remove the `patch.py` tool.
+Note, that some of the functionality of "patch" is specific to the Marriott Library's environment & usage and will not work properly for other environments. We will not be fixing this but plan on completely removing this tool.
 
 For now, it is still included.
 
-`patch.py` is a script designed to automate the patching process.
-
-<a name="PatchGettingHelp"></a>
 ## Getting Help
 
 ```bash
@@ -22,8 +21,9 @@ patch.py info --help
 patch.py update --help
 ```
 
-<a name="PatchListTitleNames"></a>
 ## List all Patch Management Title Names
+
+DEPRECATED: `patch.py list` has been replaced with `jctl patchsoftwaretitles`.
 
 ```bash
 patch.py list
@@ -91,8 +91,9 @@ texmaker
 zoom.us
 ```
 
-<a name="PatchListUploadedPackages"></a>
 ## List all Uploaded Packages
+
+DEPRECATED: `patch.py list --pkgs` has been replaced with `jctl packages`.
 
 ```bash
 patch.py list --pkgs
@@ -127,8 +128,9 @@ zotero_5.0.87_2020.05.18_rcg.pkg
 zotero_5.0.96_2021.09.20_rcg.pkg
 ```
 
-<a name="PatchListVersionsAndPackages"></a>
 ## List All Versions (and associated packages)
+
+DEPRECATED: `patch.py list --pkgs` has been replaced with `jctl patchsoftwaretitles -n <Patch Name> -S versions`.
 
 ```bash
 patch.py list --versions <Patch Name>
@@ -259,8 +261,9 @@ zotero_5.0.87_2020.05.18_rcg.pkg
 zotero_5.0.96_2021.09.20_rcg.pkg
 ```
 
-<a name="PatchListVersionsAndPatchPolicy"></a>
-### List Patch Versions & Patch Policy
+## List Patch Versions & Patch Policy
+
+DEPRECATED: `patch.py patch list --patch <Patch Name>` has been replaced with `jctl patchsoftwaretitles -n <Patch Name> -S patchpolicies`.
 
 ```bash
 patch.py patch list --patch <Patch Name>
@@ -278,14 +281,13 @@ $ patch.py patch list --patch Zotero
 5.0.87:  Tech - Test Boxes -  Zotero
 ```
 
-<a name="PatchUpdateVersionsByPatchPolicy"></a>
-### Update Patch Versions by Patch Policy
+## Update Patch Versions by Patch Policy
 
 ```bash
 patch.py update <Name of Patch Policy> <Patch Version> <Patch Name>
 ```
 
-#### Update Patch Version for Individual Patch Policy
+### Update Patch Version for Individual Patch Policy
 
 For example...
 
@@ -301,8 +303,9 @@ $ patch.py update --guinea-pig 5.0.96.3 Zotero
 $ patch.py update --stable 5.0.96.3 Zotero
 ```
 
-<a name="PatchAssignPackageToPatchDef"></a>
-#### Assign Package to New Patch Definition Version
+### Assign Package to New Patch Definition Version
+
+DEPRECATED: This has been replaced with `jctl patchsoftwaretitles -n <Patch Name> -S set_package_for_version <Installer Package Name> <Patch Version>`.
 
 ```bash
 $ patch.py update --pkg <Patch Version> <Installer Package Name> <Patch Name>
@@ -316,7 +319,7 @@ $ patch.py update --pkg 5.0.96.3 zotero_5.0.96_2021.09.20_rcg.pkg Zotero
 2021-10-15 15:40:46,311:	  INFO: __main__ - update_softwaretitle_packages(): succesfully updated: Zotero
 ```
 
-### Modify Patch settings
+## Modify Patch settings
 
 The following requires the user to have Jamf Admin Privileges
 
