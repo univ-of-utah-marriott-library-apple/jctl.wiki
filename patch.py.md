@@ -283,6 +283,8 @@ $ patch.py patch list --patch Zotero
 
 ## Update Patch Versions by Patch Policy
 
+DEPRECATED: This has been replaced with `jctl patchpolicies -n <Name of Patch Policy> -S set_version "<version>"`.
+
 ```bash
 patch.py update <Name of Patch Policy> <Patch Version> <Patch Name>
 ```
@@ -303,7 +305,7 @@ $ patch.py update --guinea-pig 5.0.96.3 Zotero
 $ patch.py update --stable 5.0.96.3 Zotero
 ```
 
-### Assign Package to New Patch Definition Version
+## Assign Package to New Patch Definition Version
 
 DEPRECATED: This has been replaced with `jctl patchsoftwaretitles -n <Patch Name> -S set_package_for_version <Installer Package Name> <Patch Version>`.
 
