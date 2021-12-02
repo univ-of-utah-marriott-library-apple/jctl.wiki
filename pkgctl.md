@@ -40,7 +40,7 @@ optional arguments:
 
 ## Performance
 
-Except when printing package groups and setting patch definitions, `pkgctl` retrieves all the data from every policy, patch software title, patch policy, and computer group on your Jamf Pro server. Because of this, `pkgctl` can take awhile to run. In a simple test, retrieving 300 of these records too about 27 seconds, or about 11 requests per second. `pkgctl` has the ability to limit package records, but loading package data isn't what takes so long, it's loading all the related data, so limiting packages doesn't improve performance.
+Except when printing package groups and setting patch definitions, `pkgctl` retrieves all the data from every policy, patch software title, patch policy, and computer group on your Jamf Pro server. Because of this, `pkgctl` can take awhile to run. In a simple test, retrieving 300 of these records took about 27 seconds, or about 11 requests per second. `pkgctl` has the ability to limit package records, but loading package data isn't what takes so long, it's loading all the related data, so limiting packages doesn't improve performance.
 
 The only saving grace is that the main usage scenario for `pkgctl` is interactive and so you only need to load the data once. As long as the server data doesn't change while `pkgctl` is running it should be good. When `pkgctl` changes the server data it will reload the relevant data, which only takes a second.
 
