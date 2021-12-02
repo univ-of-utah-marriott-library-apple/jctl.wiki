@@ -8,7 +8,7 @@ Along with `jctl` there are a few other tools that utilize `jctl` and `python-ja
 `patch.py` is a script designed to automate the patching process.
 `pkgctl` is similar to `patch.py` but with a command-line interface.
 
-### Virtual JNUC 2021 Presentation
+## Virtual JNUC 2021 Presentation
 
 We presented on `python-jamf` and `jctl` at the the Virtual JNUC 2021 on Thursday, Oct 21 at 1:00 PM - 1:30 PM MDT, titled [Turn 1000 clicks into 1 with python-jamf and jctl](https://reg.jamf.com/flow/jamf/jnuc2021/sessioncatalog/page/sessioncatalog/session/1620431676367001smXi). The presentation [video](https://reg.jamf.com/flow/jamf/jnuc2021/sessioncatalog/page/sessioncatalog/session/1620431676367001smXi) & [slides](https://github.com/univ-of-utah-marriott-library-apple/python-jamf/wiki/images/virtual_jnuc_2021-turn_1000_clicks_into_1_with_python-jamf_and_jctl.pdf) are available.
 
@@ -16,8 +16,7 @@ Since 2010, Apple IT, users, and InfoSec leaders from around the world have rall
 
 Anyone and everyone is invited to register for the [virtual experience](https://reg.jamf.com/flow/jamf/jnuc2021/reg/login).
 
-<a name="WhatsPythonjamfJctl"></a>
-### What are `python-jamf` and `jctl`?
+## What are `python-jamf` and `jctl`?
 
 Originally, it was a "patch" project that was focused on patch management including installer package management, patch management, including assigning package to patch definition, updating versions, version release branching (i.e. development, testing, production), and scripting and automation.
 
@@ -29,8 +28,6 @@ Later, it was split into two projects, `python-jamf`, which is a python library�
 
 For more information on how [python-jamf](https://github.com/univ-of-utah-marriott-library-apple/python-jamf) works, please visit the Github page.
 
-<a name="GettingHelp"></a>
-
 ## Getting Help
 
 ### MacAdmin Slack Channel
@@ -41,13 +38,13 @@ If you have additional questions, or need more help getting started, post a ques
 <img src="https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/images/MacAdmins_Slack_logo.png" alt="MacAdmin's Slack Logo">
 </p>
 
-#### Latest Status
+## Latest Status
 
 Since we recorded our session over a month ago, some of the information in our presentation is out of date already. We have spent the time between when we recorded the presentation and now (October 14, 2021) getting GitHub actions working so that it will test and publish to `pypi`. It took longer to get this working than we thought. So that's about where we are. But it works now. We also added some Docker containers that you can run locally to try out `python-jamf` and `jctl`. There are also some minor differences in `pkgctl` than what is shown in the presentation.
 
 I should also mention, one of us also had an issue where we assumed that `pkgctl` was crashing our production Jamf Pro server. But, increasing the amount of RAM and CPU's for that server fixed this issue.
 
-### Wiki
+## Wiki
 
 ### Searching the wiki
 

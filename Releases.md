@@ -1,6 +1,3 @@
-## Release Notes
-
-<a name="GeneralUpdates"></a>
 ## General Updates
 
 ### 2021.10.27
@@ -9,5 +6,6 @@ Since we recorded our session over a month ago, some of the information in our p
 
 I should also mention, one of us also had an issue where we assumed that `pkgctl` was crashing our production Jamf Pro server. But, increasing the amount of RAM and CPU's for that server stopped the crashing.
 
-<a name="ReleaseSummary"></a>
 ## Release Summary
+
+We're just gettings started.
