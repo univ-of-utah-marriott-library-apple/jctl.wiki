@@ -43,4 +43,10 @@ With the wiki, GitHub currently dosen't support pull requests, so, the opening a
 
 ## Help
 
-Here is a list of help that can be contributed by non-technical community.
+Here is a list of help that can be contributed by community.
+
+ - Real World Usage Workflow
+Quick documentation outlining real world usage & benifits of the tools to Jamf Pro administrators new to our projects.
+
+ - Human Readable Descriptions of Jamf Records
+Would like a human readable description of the Jamf records included in the project. To make it easier to discover and understand what a specific jamf record does or doesn't do.
