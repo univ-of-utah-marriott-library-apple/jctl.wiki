@@ -1,6 +1,6 @@
 ## How to Contribute
 
-There are multiple ways you can contribute to this project, depending on your technical expertise with git, Github, Python, or Jamf Pro. Anything could have value and improve the project for the community from code, documentation, feature requests, reportin bugs, etc.
+There are multiple ways you can contribute to this project, depending on your technical expertise with git, Github, Python, or Jamf Pro. Anything could have value and improve the project for the community from code, documentation, feature requests, reporting bugs, etc.
 
 ## The Code Contribution Lifecycle
 
