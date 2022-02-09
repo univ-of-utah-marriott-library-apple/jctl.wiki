@@ -6,7 +6,7 @@
 - [Installing](./Installing)
   - [Installing](./Installing#installing)
   - [Uninstalling](./Installing#uninstalling)
-  - [Upgrading](./Upgrading#upgrading)
+  - [Upgrading](./Installing#upgrading)
   - [Custom Preferences](./Installing#custom-preferences)
 - [jctl](./jctl)
   - [Introduction](./jctl#introduction)
