@@ -33,6 +33,44 @@ Proceed (Y/n)? y
   Successfully uninstalled jctl-1.1.13
 ```
 
+### Upgrading
+
+Upgrading `jctl` is easy if you installed it via `pip`. `pip` is the **P**ackage **I**nstaller for **P**ython.
+
+To upgrade `jctl` run the following command:
+
+```bash
+sudo pip3 install --upgrade jctl
+```
+
+It will look something like this.
+
+
+```
+sudo pip3 install --upgrade jctl
+Requirement already satisfied: jctl in /opt/anaconda3/lib/python3.8/site-packages (1.1.13)
+Collecting jctl
+  Downloading jctl-1.1.15-py3-none-any.whl (16 kB)
+Requirement already satisfied: python-jamf>=0.6.9 in /opt/anaconda3/lib/python3.8/site-packages (from jctl) (0.7.2)
+Requirement already satisfied: requests>=2.24.0 in /opt/anaconda3/lib/python3.8/site-packages (from python-jamf>=0.6.9->jctl) (2.25.1)
+Requirement already satisfied: keyring>=23.0.0 in /opt/anaconda3/lib/python3.8/site-packages (from python-jamf>=0.6.9->jctl) (23.2.1)
+Requirement already satisfied: importlib-metadata>=3.6 in /opt/anaconda3/lib/python3.8/site-packages (from keyring>=23.0.0->python-jamf>=0.6.9->jctl) (3.10.0)
+Requirement already satisfied: zipp>=0.5 in /opt/anaconda3/lib/python3.8/site-packages (from importlib-metadata>=3.6->keyring>=23.0.0->python-jamf>=0.6.9->jctl) (3.4.1)
+Requirement already satisfied: idna<3,>=2.5 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (2.10)
+Requirement already satisfied: urllib3<1.27,>=1.21.1 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (1.26.4)
+Requirement already satisfied: chardet<5,>=3.0.2 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (4.0.0)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/anaconda3/lib/python3.8/site-packages (from requests>=2.24.0->python-jamf>=0.6.9->jctl) (2020.12.5)
+Installing collected packages: jctl
+  Attempting uninstall: jctl
+    Found existing installation: jctl 1.1.13
+    Uninstalling jctl-1.1.13:
+      Successfully uninstalled jctl-1.1.13
+Successfully installed jctl-1.1.15
+root@r-glaser-mac-new-laptop u0105821 # jctl --version
+jctl 1.1.15
+python_jamf 0.7.2 (0.6.9 required)
+```
+
 ## Custom Preferences
 
 You configure your server, username, and password with [conf-python-jamf](https://github.com/univ-of-utah-marriott-library-apple/python-jamf/wiki/Installing#configure). If you copy the preferences to a different location, you can manually tell `jctl` to use the custom location with `-C`.
