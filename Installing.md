@@ -66,9 +66,6 @@ Installing collected packages: jctl
     Uninstalling jctl-1.1.13:
       Successfully uninstalled jctl-1.1.13
 Successfully installed jctl-1.1.15
-root@r-glaser-mac-new-laptop u0105821 # jctl --version
-jctl 1.1.15
-python_jamf 0.7.2 (0.6.9 required)
 ```
 
 ## Custom Preferences
