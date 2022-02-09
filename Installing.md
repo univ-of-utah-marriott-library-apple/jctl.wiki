@@ -33,7 +33,7 @@ Proceed (Y/n)? y
   Successfully uninstalled jctl-1.1.13
 ```
 
-### Upgrading
+## Upgrading
 
 Upgrading `jctl` is easy if you installed it via `pip`. `pip` is the **P**ackage **I**nstaller for **P**ython.
 
