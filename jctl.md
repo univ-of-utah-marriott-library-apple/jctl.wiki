@@ -58,6 +58,56 @@ optional arguments:
 For examples please see https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/jctl
 ```
 
+### Subcomands
+
+To display the subcommmands that can be executed with a command with `jctl` you can enter the following arguments:
+
+```
+jctl [COMMAND] -S
+```
+
+For example..
+
+```
+jctl computers -S
+computers valid subcommands are:
+  apps
+```
+
+```
+jctl packages -S
+packages valid subcommands are:
+  usage
+```
+
+```
+jctl patchpolicies -S
+patchpolicies valid subcommands are:
+  set_version
+```
+
+```
+jctl patchsoftwaretitles -S
+patchsoftwaretitles valid subcommands are:
+  patchpolicies
+  packages
+  set_package_for_version
+  set_all_packages
+```
+
+```
+jctl policies -S
+policies valid subcommands are:
+  promote
+  spreadsheet
+```
+
+```
+jctl scripts -S
+scripts valid subcommands are:
+  script_contents
+```
+
 ## The jctl Workflow
 
 All of the following examples were created by running `jctl <record_type>`, finding a record, printing the long form of the record `jctl <record_type> -n <name> -l`, and then finding the specific data that we wanted to work with. This is kind of the intended workflow.
