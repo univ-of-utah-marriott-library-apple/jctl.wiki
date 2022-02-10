@@ -68,6 +68,22 @@ Installing collected packages: jctl
 Successfully installed jctl-1.1.15
 ```
 
+## Version
+
+To display the version of `jctl` installed, run the following command:
+
+```bash
+jctl --version
+```
+
+For example, it will look something like this:
+
+```
+jctl --version
+jctl 1.1.15
+python_jamf 0.7.3 (0.6.9 required)
+```
+
 ## Custom Preferences
 
 You configure your server, username, and password with [conf-python-jamf](https://github.com/univ-of-utah-marriott-library-apple/python-jamf/wiki/Installing#configure). If you copy the preferences to a different location, you can manually tell `jctl` to use the custom location with `-C`.
