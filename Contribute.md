@@ -14,6 +14,7 @@ As of 2022-02-16 this is our plans, listed somewhat by priority (which often cha
 - Add a new tool that uses regex to synchronize "stages". That is, if you have policies, groups, patch, enrollment, SS description, etc. that match a name, scope, category, or SS description regex (like name contains "testing") then synchronize all of those with another set with a different regex (like name contains "production").
 - Make pkgctl more useful.
 - Add jctl subcommands that are useful.
+- Move patch.py functionality elsewhere and remove that script.
 - Come up with a better way to deal with arrays.
 - Fix unit testing.
 - Improve how data is printed.
