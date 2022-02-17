@@ -23,6 +23,7 @@ As of 2022-02-16 this is our plans, listed somewhat by priority (which often cha
 - Print record path hierarchy without the actual data (will help understanding and using jctl).
 - Add glob/wildcard to paths (e.g. `jctl computers -p general/*/10.10.0.0`).
 - Add feature similar to [Scriptorium](https://github.com/Honestpuck/scriptorium).
+- Add UAPI support and see what we can do with it.
 
 ## Contributors
 
