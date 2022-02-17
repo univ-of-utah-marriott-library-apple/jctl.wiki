@@ -18,30 +18,47 @@ For example..
 
 ```
 jctl --help
-usage: jctl [-h] [-c [CREATE [CREATE ...]]] [-u UPDATE] [-d] [-S [SUB_COMMAND [SUB_COMMAND ...]]] [-i [ID [ID ...]]] [-n [NAME [NAME ...]]] [-r [REGEX [REGEX ...]]] [-s SEARCHPATH] [-l] [-p PATH] [-j] [--quiet-as-a-mouse] [-C CONFIG] [-v] [--use-the-force-luke] [--andele-andele]
+usage: jctl [-h] [-c [CREATE ...]] [-u UPDATE] [-d] [-S [SUB_COMMAND ...]] [-i [ID ...]]
+            [-n [NAME ...]] [-r [REGEX ...]] [-s SEARCHPATH] [-l] [-p PATH] [-j]
+            [--quiet-as-a-mouse] [-C CONFIG] [-v] [--use-the-force-luke]
+            [--andele-andele]
             [record]
 
 positional arguments:
-  record                Valid Jamf Records are: advancedcomputersearches, advancedmobiledevicesearches, advancedusersearches, buildings, byoprofiles, categories, classes, computerconfigurations, computerextensionattributes, computergroups, computerreports, computers,
-                        departments, directorybindings, diskencryptionconfigurations, distributionpoints, dockitems, ebooks, ibeacons, jsonwebtokenconfigurations, ldapservers, macapplications, managedpreferenceprofiles, mobiledeviceapplications, mobiledevicecommands,
-                        mobiledeviceconfigurationprofiles, mobiledeviceenrollmentprofiles, mobiledeviceextensionattributes, mobiledeviceinvitations, mobiledeviceprovisioningprofiles, mobiledevices, netbootservers, networksegments, osxconfigurationprofiles, packages,
-                        patchexternalsources, patchinternalsources, patchpolicies, patchsoftwaretitles, peripherals, peripheraltypes, policies, printers, removablemacaddresses, scripts, sites, softwareupdateservers, userextensionattributes, usergroups, users, vppaccounts,
+  record                Valid Jamf Records are: advancedcomputersearches,
+                        advancedmobiledevicesearches, advancedusersearches, buildings,
+                        byoprofiles, categories, classes, computerconfigurations,
+                        computerextensionattributes, computergroups, computerreports,
+                        computers, departments, directorybindings,
+                        diskencryptionconfigurations, distributionpoints, dockitems,
+                        ebooks, ibeacons, jsonwebtokenconfigurations, ldapservers,
+                        macapplications, managedpreferenceprofiles,
+                        mobiledeviceapplications, mobiledevicecommands,
+                        mobiledeviceconfigurationprofiles,
+                        mobiledeviceenrollmentprofiles, mobiledeviceextensionattributes,
+                        mobiledeviceinvitations, mobiledeviceprovisioningprofiles,
+                        mobiledevices, netbootservers, networksegments,
+                        osxconfigurationprofiles, packages, patchexternalsources,
+                        patchinternalsources, patchpolicies, patchsoftwaretitles,
+                        peripherals, peripheraltypes, policies, printers,
+                        removablemacaddresses, scripts, sites, softwareupdateservers,
+                        userextensionattributes, usergroups, users, vppaccounts,
                         vppassignments, vppinvitations, webhooks
 
 optional arguments:
   -h, --help            show this help message and exit
-  -c [CREATE [CREATE ...]], --create [CREATE [CREATE ...]]
+  -c [CREATE ...], --create [CREATE ...]
                         Create jamf record (e.g. '-n <rec_name> [other]')
   -u UPDATE, --update UPDATE
                         Update jamf record (e.g. '-u general={} -u name=123')
   -d, --delete          Delete jamf record
-  -S [SUB_COMMAND [SUB_COMMAND ...]], --sub-command [SUB_COMMAND [SUB_COMMAND ...]]
+  -S [SUB_COMMAND ...], --sub-command [SUB_COMMAND ...]
                         Execute subcommand for record
-  -i [ID [ID ...]], --id [ID [ID ...]]
+  -i [ID ...], --id [ID ...]
                         Search for id matches
-  -n [NAME [NAME ...]], --name [NAME [NAME ...]]
+  -n [NAME ...], --name [NAME ...]
                         Search for exact name match
-  -r [REGEX [REGEX ...]], --regex [REGEX [REGEX ...]]
+  -r [REGEX ...], --regex [REGEX ...]
                         Search for regular expression matches
   -s SEARCHPATH, --searchpath SEARCHPATH
                         Search for a path (e.g. '-s general/id==152'
@@ -53,7 +70,8 @@ optional arguments:
                         path to config file
   -v, --version         print version and exit
   --use-the-force-luke  Don't ask to delete. DANGER! This can delete everything!
-  --andele-andele       Don't pause 3 seconds when updating or deleting without confirmation. DANGER! This can delete everything FAST!
+  --andele-andele       Don't pause 3 seconds when updating or deleting without
+                        confirmation. DANGER! This can delete everything FAST!
 
 For examples please see https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/jctl
 ```
