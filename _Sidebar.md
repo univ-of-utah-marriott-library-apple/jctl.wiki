@@ -45,6 +45,7 @@
 - [How to Contribute](./Contribute)
   - [Roadmap](./Contribute#Roadmap)
   - [How to Contribute](./Contribute#how-to-contribute)
+  - [Help Wanted](./Contribute#help-wanted)
   - [The Github Code Contribution Lifecycle](./Contribute#the-github-code-contribution-lifecycle)
 - [Resources & Links](./Resources)
   - [Presentations](./Resources#presentations)
