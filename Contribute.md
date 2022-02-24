@@ -30,9 +30,9 @@ As of 2022-02-16 this is our plans, listed somewhat by priority (which often cha
 - Sam Forester
 - James Reynolds
 - Topher Nadauld
+- Richard Glaser
 - Tony Williams
 - O'Ryan Hampton
-- Richard Glaser
 
 ## How to Contribute
 
@@ -40,7 +40,7 @@ There are multiple ways you can contribute to this project, depending on your te
 
 Please reach out to us however you can. We have the jctl channel on the the [MacAdmins Slack](https://www.macadmins.org/) server or you can create an issue if you can't find our contact info some other way.
 
-We meet once a week for a few hours during regular work hours. We don't get much done usually, but it keeps us thinking about it and every once and a while someone spends a lot of extra personal time pushing the project forward. That's how we got here. If you'd like to join, please reach out to us.
+We meet once a week for a few hours during regular work hours. We don't get much done usually, but it keeps us thinking about it and every python-jamfonce and a while someone spends a lot of extra personal time pushing the project forward. That's how we got here. If you'd like to join, please reach out to us.
 
 ### Help Wanted
 
