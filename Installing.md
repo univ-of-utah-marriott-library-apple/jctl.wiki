@@ -90,6 +90,14 @@ You configure your server, username, and password with [conf-python-jamf](https:
 
 This will look in the current folder for a file named "localhost.plist" and use the server and username stored in that file. It will use that server and username to look in the Keychain for the password.
 
+### Production & Development Preferences
+
+For example, if you wanted to setup two preferences, one, for a development server and another for your production server you could do the following:
+
+ - Define Default Preferences - Decide if you want development or production server your default configuration.
+ - Create Custom Preference - `conf-python-jamf -C /path/to/custom-prefs/my.dev.server.plist`
+
+
 ```
 jctl -C localhost.plist computers
 ```
