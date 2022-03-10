@@ -98,5 +98,12 @@ jctl -C /path/to/localhost.plist [SUBCOMMAND]
 
 For example, if you wanted to setup two preferences, one, for a development server and another for your production server you could do the following:
 
- - **Define Default Preferences** - Decide if you want development or production server as your `jctl` default configuration.
- - **Create Custom Preference** - `conf-python-jamf -C /path/to/custom-prefs/my.dev.server.plist`
+#### Define Default Preferences
+First, you should which server, like development, production, etc., as your `jctl` default configuration.
+
+#### Create Custom Preference with Path
+Next, use the `-C` arguement with `conf-python-jamf` with path to custom preference loction:
+
+```
+conf-python-jamf -C /path/to/custom-prefs/my.dev.server.plist
+```
