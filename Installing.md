@@ -88,7 +88,7 @@ python_jamf 0.7.3 (0.6.9 required)
 
 You configure your server, username, and password with [conf-python-jamf](https://github.com/univ-of-utah-marriott-library-apple/python-jamf/wiki/Installing#configure). If you create or copy the preferences to a different location, you can manually tell `jctl` to use the custom location with `-C`.
 
-This will look in the current folder for a file named "localhost.plist" and use the server and username stored in that file. It will use that server and username to look in the Keychain for the password.
+This will look in `/path/to` folder for a file named "localhost.plist" and use the server and username stored in that property list file. It will use that server and username to look in the Keychain for the password.
 
 ```
 jctl -C /path/to/localhost.plist [SUBCOMMAND]
@@ -100,6 +100,8 @@ For example, if you wanted to setup two preferences, one, for a development serv
 
 #### Define Default Preferences
 First, you should decide which server you want to setup as default and which server(s) you want setup as custom preference(s): like development, testing, production, etc., with your `jctl` setup.
+
+You can setup Jamf Pro on localhost if you want use Docker for testing & development server setup, see the [Docker documentation](https://github.com/univ-of-utah-marriott-library-apple/python-jamf/wiki/More#Docker) for more details.
 
 #### Create Custom Preference with Path
 Next, use the `-C` arguement with `conf-python-jamf` with path to custom preference location:
