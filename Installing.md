@@ -101,7 +101,7 @@ For example, if you wanted to setup two preferences, one, for a development serv
 #### Define Default Preferences
 First, you should decide which server you want to setup as default and which server(s) you want setup as custom preference(s): like development, testing, production, etc., with your `jctl` setup.
 
-You can setup Jamf Pro on localhost if you want use Docker for testing & development server setup, see the [Docker documentation](https://github.com/univ-of-utah-marriott-library-apple/python-jamf/wiki/More#Docker) for more details.
+You can setup Jamf Pro on localhost if you want use Docker for testing of a development server setup, see the [Docker documentation](https://github.com/univ-of-utah-marriott-library-apple/python-jamf/wiki/More#Docker) for more details.
 
 #### Create Custom Preference with Path
 Next, use the `-C` arguement with `conf-python-jamf` with path to custom preference location:
