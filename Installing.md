@@ -102,14 +102,14 @@ For example, if you wanted to setup two preferences, one, for a development serv
 First, you should decide which server you want as default and which server(s) want as custom: like development, testing, production, etc., with your `jctl` setup.
 
 #### Create Custom Preference with Path
-Next, use the `-C` arguement with `conf-python-jamf` with path to custom preference loction:
+Next, use the `-C` arguement with `conf-python-jamf` with path to custom preference location:
 
-Development Custom Preference
+Development Server Custom Preference
 ```
 conf-python-jamf -C /path/to/custom-prefs/my.dev.server.plist
 ```
 
-Producation Custom Preference
+Production Server Custom Preference
 ```
 conf-python-jamf -C /path/to/custom-prefs/my.prod.server.plist
 ```
