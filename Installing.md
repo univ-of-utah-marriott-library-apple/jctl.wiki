@@ -86,7 +86,7 @@ python_jamf 0.7.3 (0.6.9 required)
 
 ## Custom Preferences
 
-You configure your server, username, and password with [conf-python-jamf](https://github.com/univ-of-utah-marriott-library-apple/python-jamf/wiki/Installing#configure). If you copy the preferences to a different location, you can manually tell `jctl` to use the custom location with `-C`.
+You configure your server, username, and password with [conf-python-jamf](https://github.com/univ-of-utah-marriott-library-apple/python-jamf/wiki/Installing#configure). If you create or copy the preferences to a different location, you can manually tell `jctl` to use the custom location with `-C`.
 
 This will look in the current folder for a file named "localhost.plist" and use the server and username stored in that file. It will use that server and username to look in the Keychain for the password.
 
@@ -106,4 +106,8 @@ Next, use the `-C` arguement with `conf-python-jamf` with path to custom prefere
 
 ```
 conf-python-jamf -C /path/to/custom-prefs/my.dev.server.plist
+```
+
+```
+conf-python-jamf -C /path/to/custom-prefs/my.prod.server.plist
 ```
