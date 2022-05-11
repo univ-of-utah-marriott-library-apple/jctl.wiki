@@ -80,7 +80,7 @@ Now you need to clone the forked repository to your machine so that we have a lo
 
 [pre-commit](https://pre-commit.com) is a framework that automatically runs linting and consistency checks before changes are committed to the repository locally. For contributors who will be working in Python code, we recommend installing pre-commit and running `pre-commit install` in the repo to activate these checks.
 
-For more information about `pre-commit` see the following developer [website](https://pre-commit.com). Or view this presentation on "Intro to Pre-Commit" ([video](https://stream.lib.utah.edu/index.php?c=details&id=13278)) ([slides](https://www.scl.utah.edu/pdf/mac_mgrs/20190918_mm/20190918_precommit.pdf)) at the 2019 University of Utah, MacAdmin meeting by EElliot Jordan.
+For more information about `pre-commit` see the following developer [website](https://pre-commit.com). Or view this presentation on "Intro to Pre-Commit" ([video](https://stream.lib.utah.edu/index.php?c=details&id=13278)) ([slides](https://www.scl.utah.edu/pdf/mac_mgrs/20190918_mm/20190918_precommit.pdf)) at the 2019 University of Utah, MacAdmin meeting by Elliot Jordan.
 
 
 ### Create a Feature Branch
