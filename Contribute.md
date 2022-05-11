@@ -76,6 +76,11 @@ The forked repository will now be available in the “Repositories” section of
 
 Now you need to clone the forked repository to your machine so that we have a local copy of our code. Click on the clipboard icon next to the SSH or HTTPS URL of your forked repository to copy it.
 
+### Install and Enable Pre-Commit
+
+[pre-commit](https://pre-commit.com) is a framework that automatically runs linting and consistency checks before changes are committed to the repository locally. For contributors who will be working in Python code, we recommend installing pre-commit and running `pre-commit install` in the repo to activate these checks.
+
+
 ### Create a Feature Branch
 
 While making any change to the code, a best practice is to create a new feature branch for the changes you need to make. This ensures that we keep the master branch clean, and can simply revert our code or make updates when necessary.
