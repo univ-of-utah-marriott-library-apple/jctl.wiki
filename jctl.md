@@ -316,16 +316,16 @@ Count: 1
 
 ### Match definitions
 
-Because packages are so central to managing computers, we created a tool specifically to work with packages called pkgctl. pkgctl -d will define all packages for all patch titles.
+Because packages are so central to managing computers, we created a tool specifically to work with packages called pkgctl. pkgctl -p will define all packages for all patch titles.
 
 ```
-pkgctl -d
+pkgctl -p
 ```
 
 Here it says it found the 3 Zoom packages and it went ahead and defined them.
 
 ```
-% pkgctl -d
+% pkgctl -p
 Updating patch definiations...
 Matched Zoom-5.8.4 (2421).pkg
 Matched Zoom-5.8.3 (2240).pkg
