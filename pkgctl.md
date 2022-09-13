@@ -4,7 +4,7 @@
 
 `pkgctl` is a tool focused on packages. Some packages, especially web browsers, are updated so often it is a major burden to keep them up-to-date. `pkgctl` aims to make working with packages much easier. It looks at the server data from the viewpoint of the package, that is, it finds every policy, patch software title, patch policy, and computer group that includes a reference to each package and it lets you work with this data from the package viewpoint.
 
-Without any arguments `pkgctl` goes into an interactive mode that lets you select package groups and easily move the policies, patch policies, and computer groups from one package version to another (see the example above). Specifying `-c`, `-g`, or `-u` causes `pkgctl` to print the information in different formats (for viewing groups, usage, and clean up). Specifying `-d` causes `pkgctl` to go through all patch software titles and their versions and set the package definitions if they match a regular expression.
+Without any arguments `pkgctl` goes into an interactive mode that lets you select package groups and easily move the policies, patch policies, and computer groups from one package version to another (see the example above). Specifying `-c`, `-g`, or `-u` causes `pkgctl` to print the information in different formats (for viewing groups, usage, and clean up). Specifying `-p` causes `pkgctl` to go through all patch software titles and their versions and set the package definitions if they match a regular expression.
 
 ## Getting Help
 
