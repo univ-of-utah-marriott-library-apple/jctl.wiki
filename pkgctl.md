@@ -15,23 +15,22 @@ To display help use the help command with jctl you can enter the following argum
 This is the current usage at the time of this writing.
 
 ```
-usage: pkgctl [-h] [-c] [-d] [-g] [-u] [-a [AUTO_PROMOTE ...]] [-i [ID ...]]
-              [-n [NAME ...]] [-r [REGEX ...]] [-C CONFIG] [-v]
+usage: pkgctl [-h] [-c] [-p] [-g] [-u] [-a [AUTO_PROMOTE [AUTO_PROMOTE ...]]] [-i [ID [ID ...]]] [-n [NAME [NAME ...]]] [-r [REGEX [REGEX ...]]] [-C CONFIG] [-v]
 
 optional arguments:
   -h, --help            show this help message and exit
   -c, --cleanup         Show packages sorted by usage
-  -d, --definitions     Set patch definitions
+  -p, --patch-definitions
+                        Set patch definitions
   -g, --groups          Display packages as groups and exit
   -u, --usage           Display package usage and exit
-  -a [AUTO_PROMOTE ...], --auto-promote [AUTO_PROMOTE ...]
-                        Automatically update policies, groups, and patch
-                        policies that match supplied regular expression.
-  -i [ID ...], --id [ID ...]
+  -a [AUTO_PROMOTE [AUTO_PROMOTE ...]], --auto-promote [AUTO_PROMOTE [AUTO_PROMOTE ...]]
+                        Automatically update policies, groups, and patch policies that match supplied regular expression.
+  -i [ID [ID ...]], --id [ID [ID ...]]
                         Search for id matches
-  -n [NAME ...], --name [NAME ...]
+  -n [NAME [NAME ...]], --name [NAME [NAME ...]]
                         Search for exact name matches
-  -r [REGEX ...], --regex [REGEX ...]
+  -r [REGEX [REGEX ...]], --regex [REGEX [REGEX ...]]
                         Search for regular expression matches
   -C CONFIG, --config CONFIG
                         path to config file
@@ -160,10 +159,10 @@ iTerm2
 
 ## Set Patch Definitions
 
-`pkgctl -d` will go through all patch software titles and their versions and set the package definitions if they match a regular expression.
+`pkgctl -p` will go through all patch software titles and their versions and set the package definitions if they match a regular expression.
 
 ```
-% pkgctl -d
+% pkgctl -p
 Updating patch definitions...
 Matched Zoom-5.8.4 (2421).pkg
 Matched Zoom-5.8.3 (2240).pkg
