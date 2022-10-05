@@ -4,13 +4,13 @@ Skip this if you have Python and know how to find it.
 
 It is October 2022, the latest macOS is 12.6. There are so many ways to install Python on macOS. And it is all very confusing. Here's an attempt to explain it a little.
 
-Starting with macOS 12.3 Monterey, [macOS no longer includes Python](https://www.jamf.com/blog/python2-is-gone-apple-macos/). However, macOS does come with /usr/bin/python3, which is a stub that asks if you want to install the command line developer tools. Executing /usr/bin/python3 and proceeding with the prompt is one way to get Python. Basically /usr/bin/python3 will be replaced with a real version of python.
+Starting with macOS 12.3 Monterey, [macOS no longer includes Python](https://www.jamf.com/blog/python2-is-gone-apple-macos/). However, macOS does come with` /usr/bin/python3`, which is a stub that asks if you want to install the command line developer tools. Executing `/usr/bin/python3` and proceeding with the prompt is one way to get Python. Basically `/usr/bin/python3` will be replaced with a real version of python.
 
 You can also install Python using the [official installer](https://www.python.org/downloads/macos/). If you do it this way, it will be located at:
 
 `/Library/Frameworks/Python.framework/Versions/3.10/bin/python3`
 
-You can also install Python by installing [Anaconda](https://www.anaconda.com/products/distribution) (or one of its derivate projects). If you do it this way, it will be located either at /opt/anaconda or in the user home directory at ~/opt/anaconda.
+You can also install Python by installing [Anaconda](https://www.anaconda.com/products/distribution) (or one of its derivate projects). If you do it this way, it will be located either at /opt/anaconda or in the user home directory at `~/opt/anaconda`.
 
 If you have already installed [Homebrew](https://brew.sh/), you can install it with that (`brew install python`). In this case it will be located in `/opt/homebrew/bin/python3` on an Apple Silicon Mac, or `/usr/local/bin/python3` if it's Intel.
 
@@ -24,11 +24,11 @@ If you're still not confused, let's talk about the PATH environment variable. Wh
 
 The PATH environment variable tells the shell to know where to look for binaries. By default the PATH is set to "`/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin`" (this is set in `/etc/paths`). So if you type `python3` in the Terminal, it will look in each of these locations, in order, for an executable named `python3`. The first one it finds is the one it will use.
 
-- /usr/local/bin
-- /usr/bin
-- /bin
-- /usr/sbin
-- /sbin
+- `/usr/local/bin`
+- `/usr/bin`
+- `/bin`
+- `/usr/sbin`
+- `/sbin`
 
 You can find out which `python3` is going to be executed by typing `which python3`. You can view the PATH variable by typing `echo $PATH`.
 
