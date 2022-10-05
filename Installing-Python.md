@@ -14,11 +14,11 @@ If you have already installed [Homebrew](https://brew.sh/), you can install it w
 
 ### `python` vs `python3`
 
-Are you confused yet? If not, then let's talk about the difference between the `python` and `python3` binaries. Up until macOS 12.3, the default `python` referred to `/usr/bin/python`, which was Python 2. Apple removed this in 12.3. So starting in macOS 12.3, there's a `python3` but not a `python`. Apple's Command Line tools, the official Python, and Brew only install `python3`. But Anaconda installs both `python3` and `python`. So if you have Anaconda, `python` is also `python3`.
-
-If you're still not confused, let's talk about the PATH environment variable. When I first learned about Unix, when I first heard the 2 words, "environment variable", I wondered what the climate and outside weather had to do with the computer. It took me awhile to figure out it simply meant a variable that only lasted as long as the Terminal window.
+Are you confused yet? If not, then let's talk about the difference between the `python` and `python3` binaries. Up until macOS 12.3, the default `python` referred to `/usr/bin/python`, which was Python 2. Apple removed this in 12.3. So starting in macOS 12.3, there's a `python3` but not a `python`. Apple's Command Line tools, the official Python, and Brew only install `python3`. But Anaconda installs both `python3` and `python`. So if you have Anaconda installed, you'll also have a `python` and `pip`. But unlike the earlier macOS 12.2 and earlier, these python's point to `python3`.
 
 ### PATH
+
+If you're still not confused, let's talk about the PATH environment variable. When I first learned Unix and heard the 2 words, "environment variable", I wondered what the climate and outside weather had to do with the computer. It took me awhile to figure out it simply meant a variable in the Terminal window that only lasted as long as the Terminal window.
 
 The PATH environment variable tells the shell know where to look for binaries. By default the PATH is set to "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" (this is set in /etc/paths). So if you type `python3` in the Terminal, it will look in each of these locations, in order, for an executable named `python3`. The first one it finds is the one it will use.
 
