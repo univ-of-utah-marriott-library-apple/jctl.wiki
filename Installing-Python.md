@@ -36,7 +36,7 @@ If you install Homebrew it will instruct you to modify your path yourself (by mo
 
 If you install Anaconda, there is an installer option to also fix the path, in this case by modifying ~/.zshrc. Because ~/.zshrc runs after ~/.zprofile, Anaconda will modify the PATH last, meaning it's python will take precedence (tricky them) over all other pythons that are installed. If you want to change this, you need to modify the PATH variable yourself.
 
-Note, __none__ of these installers modify the path the way it should be modified, by putting a file inside of /etc/paths.d. Why is that the only correct way to modify the path? Because if it's in /etc/paths.d, all users and all shells will get the paths correct. Because they don't do this, all of these installers only fix the path for the user that is logged in. Sad.
+Note, __none__ of these installers modify the path the way it should be modified, by putting a file inside of /etc/paths.d. Why is that the only correct way to modify the path? Because if it's in /etc/paths.d, all users and all shells will get the paths correct. Because they don't do this, all of these installers only fix the path for the user that is logged in and only for the default shell. Sad.
 
 `jctl` calls `/usr/bin/env python3`.
 
