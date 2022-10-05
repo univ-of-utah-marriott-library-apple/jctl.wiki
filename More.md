@@ -20,7 +20,23 @@ Or here is an in-depth presentation, [Docker for Beginners](https://stream.lib.u
 
 If you want to test & experiment with `jctl` before promoting it to be installed into your system site directories, a virtual environment provides one option.
 
+### Installing in a virtual environment using `pipenv`
+
+We are still learning, but to date, besides using a completely clean virtual machine or docker container, the best way we have found to deal with multiple pythons is to use [pipenv](https://github.com/pypa/pipenv).
+
+- Install pipenv: `sudo pip3 install pipenv`
+- Make a folder for your Pipfile: `mkdir jctl ; cd jctl`
+- Install Module & Requirements: `pipenv install jctl`
+- Activate the virtual environment: `pipenv shell`
+- On your Jamf Pro server create a Jamf Pro API User
+- Config: `conf-python-jamf`
+- Enter hostname, username, and password
+- Test: `conf-python-jamf -t`
+
+### Installing in a virtual environment using `venv`
+
 The venv module provides support for creating lightweight “virtual environments” with their own site directories, optionally isolated from system site directories. Each virtual environment has its own Python binary (which matches the version of the binary that was used to create this environment) and can have its own independent set of installed Python packages in its site directories.
+
 
 #### Navigate to Virtual Environments Directory
 
