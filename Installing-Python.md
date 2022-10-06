@@ -1,18 +1,16 @@
 ## Installing Python on macOS
 
-Skip this if you have Python and know how to find it.
+Skip this if you have Python and your paths are all setup correctly.
 
-It is October 2022, the latest macOS is 12.6. There are so many ways to install Python on macOS. And it is all very confusing. Here's an attempt to explain it a little.
+It is October, 2022, the latest macOS is 12.6. There are so many ways to install Python on macOS. And it is all very confusing. Here's an attempt to explain it a little.
 
-Starting with macOS 12.3 Monterey, [macOS no longer includes Python](https://www.jamf.com/blog/python2-is-gone-apple-macos/). However, macOS does come with` /usr/bin/python3`, which is a stub that asks if you want to install the command line developer tools. Executing `/usr/bin/python3` and proceeding with the prompt is one way to get Python. Basically `/usr/bin/python3` will be replaced with a real version of python.
+Starting with macOS 12.3 Monterey, [macOS no longer includes Python](https://www.jamf.com/blog/python2-is-gone-apple-macos/). However, macOS does come with` /usr/bin/python3`, which is a stub that asks if you want to install the command line developer tools. Executing `/usr/bin/python3` and proceeding with the prompt is one way to get Python. Basically `/usr/bin/python3` will be replaced with a real version of python. Starting in macOS 12.5 Apple updated /usr/bin/python3 to 3.9.6, which isn't that old (macOS 12.4 had 3.8.9).
 
-You can also install Python using the [official installer](https://www.python.org/downloads/macos/). If you do it this way, it will be located at:
+You can also install Python using the [official installer](https://www.python.org/downloads/macos/). As of October, 2022, it installs Python 3.10.7. If you do it this way, it will be located at `/Library/Frameworks/Python.framework/Versions/3.10/bin/python3`.
 
-`/Library/Frameworks/Python.framework/Versions/3.10/bin/python3`
+You can also install Python by installing [Anaconda](https://www.anaconda.com/products/distribution) (or one of its derivate projects). If you do it this way, it will be located either at /opt/anaconda or in the user home directory at `~/opt/anaconda`. Anaconda 2022.05 installs Python 3.9.12.
 
-You can also install Python by installing [Anaconda](https://www.anaconda.com/products/distribution) (or one of its derivate projects). If you do it this way, it will be located either at /opt/anaconda or in the user home directory at `~/opt/anaconda`.
-
-If you have already installed [Homebrew](https://brew.sh/), you can install it with that (`brew install python`). In this case it will be located in `/opt/homebrew/bin/python3` on an Apple Silicon Mac, or `/usr/local/bin/python3` if it's Intel.
+If you have already installed [Homebrew](https://brew.sh/), you can install it with that (`brew install python`). In this case it will be located in `/opt/homebrew/bin/python3` on an Apple Silicon Mac, or `/usr/local/bin/python3` if it's Intel. As of October, 2022, Homebrew installs Python 3.10.6.
 
 ### `python` vs `python3`
 
@@ -38,16 +36,37 @@ If you install Homebrew it will instruct you to modify your path yourself (by mo
 
 If you install Anaconda, there is an installer option to also fix the path, in this case by modifying `~/.zshrc`. Because `~/.zshrc` runs after` ~/.zprofile`, Anaconda will modify the PATH last, meaning its python will take precedence (tricky them) over all other pythons that are installed. If you want to change this, you need to modify the PATH variable yourself.
 
-Note, __none__ of these installers modify the path the way it should be modified, by putting a file inside of /etc/paths.d. Why is that the only correct way to modify the path? Because if it's in /etc/paths.d, all users and all shells will get the paths correct. Because they don't do this, all of these installers only fix the path for the user that is logged in and only for the default shell. Sad.
+### /etc/paths.d
+
+Apple has this cool mechanism that if you put a path in a file in /etc/paths.d then it will be automatically added to every user and every shell by calling /usr/libexec/path_helper (which is called by /etc/zprofile). However, the default paths are always first. That means that Apple's `/usr/bin/python3` will be found before the offical Python or Anaconda's `python3`. Homebrew on Intel installs `/usr/local/bin/python3`, which comes before Apple's.
+
+Basically, you can't use /etc/paths.d to override the `python3` installed by Apple or Homebrew on Intel. If you want a different `python3`, you have to specify it in /etc/zprofile, /etc/zshrc, ~/.zprofile, or ~/.zshrc.
+
+Sad.
+
+### Where is `python-jamf` installed?
+
+Why does this all matter?
+
+Each version of Python has a library folder associated with it. Apple's Command Line Tools python has a library folder (`/Library/Python/3.9/site-packages`). The official Python has its library folder (`/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages`). Anaconda has a library folder (`/opt/ancaonda3/lib/python3.9/site-packages` or `~/opt/ancaonda3/lib/python3.9/site-packages`). The same with Brew's Python.
+
+If you execute the wrong Python, you'll get this error.
+
+```
+Traceback (most recent call last):
+  File "/Users/james/jctl", line 27, in <module>
+    import jamf
+ModuleNotFoundError: No module named 'jamf'
+```
+
+You can find which `python-jamf` you are using by executing `pip3 show python-jamf`.
+
+### `/usr/bin/env python3`
 
 `jctl` calls `/usr/bin/env python3`.
 
 `/usr/bin/env` basically checks the PATH variable for `python3` and runs that. So your PATH being correct is crucial for `jctl` to work.
 
-Note, a Python virtual environment solves the PATH problem for you. However, you still need to know which python you are using when you create a virtual environment.
+However, I just noticed that if you install `jctl` with pip3, the path is changed. There is so much going on here I think it's a huge mess.
 
-### Where is `python-jamf` installed?
-
-Each version of Python has a library folder associated with it. Apple's Command Line Tools python has a library folder (`/Library/Python/3.9/site-packages`). The official Python has its library folder (`/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages`). Anaconda has a library folder (`/opt/ancaonda3/lib/python3.9/site-packages` or `~/opt/ancaonda3/lib/python3.9/site-packages`). The same with Brew's Python. It is a mess.
-
-You can't find which `python-jamf` you are using by executing `pip3 show python-jamf`.
+Using a [Python virtual environment](https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/More#virtual-environments) solves all of these problems for you. We are still learning how to use these. Otherwise we'd just have our instructions default to these instructions.
