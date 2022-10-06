@@ -14,7 +14,9 @@ If you have already installed [Homebrew](https://brew.sh/), you can install it w
 
 ### `python` vs `python3`
 
-Are you confused yet? If not, then let's talk about the difference between the `python` and `python3` binaries. Up until macOS 12.3, the default `python` referred to `/usr/bin/python`, which was Python 2. Apple removed this in 12.3. So starting in macOS 12.3, there's a `python3` but not a `python`. Apple's Command Line tools, the official Python, and Brew only install `python3`. But Anaconda installs both `python3` and `python`. So if you have Anaconda installed, you'll also have a `python`, `pip`, `python3` and a `pip3`. But unlike the earlier macOS 12.2 and earlier, `python` and `pip` point to `python3` and `pip3`, respectively.
+Are you confused yet? If not, then let's talk about the difference between the `python` and `python3` binaries. Up until macOS 12.3, Apple shipped `/usr/bin/python` and it was Python 2. Starting in macOS 12.3, Apple removed it. There's a `/usr/bin/python3` but not a `/usr/bin/python`.
+
+Apple's Command Line tools, the official Python, and Brew only install `python3`. But Anaconda installs both `python3` and `python`. So if you have Anaconda installed, you'll also have a `python`, `pip`, `python3` and a `pip3` (located where ever Anaconda is installed). But unlike macOS 12.2 and earlier, `python` and `pip` point to `python3` and `pip3`, respectively.
 
 ### PATH
 
