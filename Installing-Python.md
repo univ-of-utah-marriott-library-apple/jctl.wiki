@@ -38,15 +38,15 @@ If you install Anaconda, there is an installer option to also fix the PATH, in t
 
 The problem with all of these installers is that it only fixes the PATH for the currently logged in user.
 
-### /etc/paths.d
+### `/etc/paths.d`
 
-Apple has this cool mechanism that if you put a custom path in a file in /etc/paths.d then it will be automatically added to every user and every shell by calling `/usr/libexec/path_helper` (which is called by the shell startup scripts). However, the default paths are always first. That means if you modify the PATH using /etc/paths.d (instead of ~/.zshrc and ~/.zprofile) that Apple's `/usr/bin/python3` will be found before the official Python or Anaconda's `python3`. Homebrew on Intel installs `/usr/local/bin/python3`, which comes before Apple's.
+Apple has this cool mechanism that if you put a custom path in a file in `/etc/paths.d` then it will be automatically added to every user and every shell by calling `/usr/libexec/path_helper` (which is called by the shell startup scripts). However, the default paths are always first. That means if you modify the PATH using `/etc/paths.d` (instead of `~/.zshrc` and `~/.zprofile`) that Apple's `/usr/bin/python3` will be found before the official Python or Anaconda's `python3`. Homebrew on Intel installs `/usr/local/bin/python3`, which comes before Apple's.
 
-Basically, you can't use /etc/paths.d to set the PATH. The `python3` installed by Homebrew on Intel or Apple will always win. We could vilify [Homebrew](https://gist.github.com/pudquick/29bc95b6c49703992981864e48f8e341) but Apple is also guilty. If you want a different `python3`, you have to specify it in /etc/zprofile, /etc/zshrc, ~/.zprofile, or ~/.zshrc.
+Basically, you can't use `/etc/paths.d` to set the PATH. The `python3` installed by Homebrew on Intel or Apple will always win. We could vilify [Homebrew](https://gist.github.com/pudquick/29bc95b6c49703992981864e48f8e341) but Apple is also guilty. If you want a different `python3`, you have to specify it in `/etc/zprofile`, `/etc/zshrc`, `~/.zprofile`, or `~/.zshrc`.
 
-The real solution is that Apple needs to change `path_helper` to put /etc/paths.d *before* the default PATH. I don't have a perfect memory but I'm pretty sure that everything I've read about modifying the PATH variable looks like this: `export PATH="/custom/location:$PATH"`, which puts the customizations first. `path_helper` is basically doing this: `export PATH="$PATH:/custom/location"`, which kind of defaults the whole purpose.
+The real solution is that Apple needs to change `path_helper` to put `/etc/paths.d` *before* the default PATH. I don't have a perfect memory but I'm pretty sure that everything I've read about modifying the PATH variable looks like this: `export PATH="/custom/location:$PATH"`, which puts the customizations first. `path_helper` is basically doing this: `export PATH="$PATH:/custom/location"`, which kind of defaults the whole purpose.
 
-Sad. I really liked /etc/paths.d and there are several tools that use it (like XQuartz). But hey, I'm a Systems Administrator, I can fix this. Put this in your shell startup scripts (like /etc/zprofile)! LOL
+Sad. I really liked `/etc/paths.d` and there are several tools that use it (like XQuartz). But hey, I'm a Systems Administrator, I can fix this. Put this in your shell startup scripts (like `/etc/zprofile`)! LOL
 
 	export PATH=`echo $PATH | sed -e 's#/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:##g'`:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
 
