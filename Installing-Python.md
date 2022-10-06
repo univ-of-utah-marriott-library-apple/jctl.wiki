@@ -42,7 +42,9 @@ The problem with all of these installers is that it only fixes the PATH for the 
 
 ### `/etc/paths.d`
 
-Apple has this cool mechanism that if you put a custom path in a file in `/etc/paths.d` then it will be automatically added to every user and every shell by calling `/usr/libexec/path_helper` (which is called by the shell startup scripts). However, the default paths are always first. That means if you modify the PATH using `/etc/paths.d` (instead of `~/.zshrc` and `~/.zprofile`) that Apple's `/usr/bin/python3` will be found before the official Python or Anaconda's `python3`. Homebrew on Intel installs `/usr/local/bin/python3`, which comes before Apple's.
+Apple has this cool mechanism that if you put a custom path in a file in `/etc/paths.d` then it will be automatically added to every user and every shell by calling `/usr/libexec/path_helper` (which is called by the shell startup scripts).
+
+However, the default paths are always first. That means if you modify the PATH using `/etc/paths.d` (instead of `~/.zshrc` and `~/.zprofile`) that Apple's `/usr/bin/python3` will be found before the official Python or Anaconda's `python3`. Homebrew on Intel installs `/usr/local/bin/python3`, which comes before Apple's.
 
 Basically, you can't use `/etc/paths.d` to set the PATH. The `python3` installed by Homebrew on Intel or Apple will always win. We could vilify [Homebrew](https://gist.github.com/pudquick/29bc95b6c49703992981864e48f8e341) but Apple is also guilty. If you want a different `python3`, you have to specify it in `/etc/zprofile`, `/etc/zshrc`, `~/.zprofile`, or `~/.zshrc`.
 
