@@ -79,6 +79,6 @@ You can find which `python-jamf` you are using by executing `pip3 show python-ja
 
 `/usr/bin/env` basically checks the PATH variable for `python3` and runs that. So your PATH being correct is crucial for `jctl` to work.
 
-However, I just noticed that if you install `jctl` with pip3, the path is changed. There is so much going on here I think it's a huge mess.
+However, I just noticed that if you install `jctl` with `pip3`, the path is changed. There is so much going on here I think it's a huge mess.
 
 Using a [Python virtual environment](https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/More#virtual-environments) solves all of these problems for you. We are still learning how to use these. Otherwise we'd just have our instructions default to these instructions.
