@@ -8,7 +8,7 @@ It is October 2022, the latest macOS is 12.6. There are so many ways to install 
 Starting with macOS 12.3 Monterey, [macOS no longer includes Python](https://www.jamf.com/blog/python2-is-gone-apple-macos/). However, macOS does come with `/usr/bin/python3`, which is a stub that asks if you want to install the command line developer tools. Executing `/usr/bin/python3` and proceeding with the prompt is one way to get Python. Basically `/usr/bin/python3` will be replaced with a real version of Python. Starting in macOS 12.5 Apple updated `/usr/bin/python3` to 3.9.6, which isn't that old (macOS 12.4 had 3.8.9).
 
 <p align="center">
-<img src="https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/images/apple_command_line_tools_python_install.png" alt="Apple Command Line Developer Tools Install">
+<img src="https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/images/apple_command_line_tools_python_install.png" alt="Apple Command Line Developer Tools Install" width="75%" height="75%">
 </p>
 
 #### python.org
