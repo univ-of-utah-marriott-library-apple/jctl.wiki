@@ -1,22 +1,22 @@
 ## Installing Python on macOS
 
-Skip this if you have Python and your paths are all setup correctly.
+Skip this if you have Python and your paths are all set up correctly.
 
-It is October, 2022, the latest macOS is 12.6. There are so many ways to install Python on macOS. And it is all very confusing. Here's an attempt to explain it a little.
+It is October 2022, the latest macOS is 12.6. There are so many ways to install Python on macOS. And it is all very confusing. Here's an attempt to explain it a little.
 
-Starting with macOS 12.3 Monterey, [macOS no longer includes Python](https://www.jamf.com/blog/python2-is-gone-apple-macos/). However, macOS does come with` /usr/bin/python3`, which is a stub that asks if you want to install the command line developer tools. Executing `/usr/bin/python3` and proceeding with the prompt is one way to get Python. Basically `/usr/bin/python3` will be replaced with a real version of Python. Starting in macOS 12.5 Apple updated `/usr/bin/python3` to 3.9.6, which isn't that old (macOS 12.4 had 3.8.9).
+Starting with macOS 12.3 Monterey, [macOS no longer includes Python](https://www.jamf.com/blog/python2-is-gone-apple-macos/). However, macOS does come with `/usr/bin/python3`, which is a stub that asks if you want to install the command line developer tools. Executing `/usr/bin/python3` and proceeding with the prompt is one way to get Python. Basically `/usr/bin/python3` will be replaced with a real version of Python. Starting in macOS 12.5 Apple updated `/usr/bin/python3` to 3.9.6, which isn't that old (macOS 12.4 had 3.8.9).
 
-You can also install Python using the [official installer](https://www.python.org/downloads/macos/). As of October, 2022, it installs Python 3.10.7. If you do it this way, it will be located at `/Library/Frameworks/Python.framework/Versions/3.10/bin/python3`.
+You can also install Python using the [official installer](https://www.python.org/downloads/macos/). As of October 2022, it installs Python 3.10.7. If you do it this way, it will be located at `/Library/Frameworks/Python.framework/Versions/3.10/bin/python3`.
 
 You can also install Python by installing [Anaconda](https://www.anaconda.com/products/distribution) (or one of its derivate projects). If you do it this way, it will be located either in `/opt/anaconda/bin/` or in the user home directory in `~/opt/anaconda/bin`. Anaconda 2022.05 installs Python 3.9.12.
 
-If you have already installed [Homebrew](https://brew.sh/), you can install it with that (`brew install python`). In this case it will be located in `/opt/homebrew/bin/python3` on an Apple Silicon Mac, or `/usr/local/bin/python3` if it's Intel. As of October, 2022, Homebrew installs Python 3.10.6.
+If you have already installed [Homebrew](https://brew.sh/), you can install it with that (`brew install python`). In this case it will be located in `/opt/homebrew/bin/python3` on an Apple Silicon Mac, or `/usr/local/bin/python3` if it's Intel. As of October 2022, Homebrew installs Python 3.10.6.
 
 ### `python` vs `python3`
 
 Are you confused yet? If not, then let's talk about the difference between the `python` and `python3` binaries. Up until macOS 12.3, Apple shipped `/usr/bin/python` and it was Python 2. Starting in macOS 12.3, Apple removed it. There's a `/usr/bin/python3` but not a `/usr/bin/python`.
 
-Apple's Command Line tools, the official Python, and Homebrew only install `python3`. But Anaconda installs both `python3` and `python`. So if you have Anaconda installed, you'll also have a `python`, `pip`, `python3` and a `pip3` (located where ever Anaconda is installed). But unlike macOS 12.2 and earlier, `python` and `pip` point to `python3` and `pip3`, respectively.
+Apple's Command Line tools, the official Python, and Homebrew only install `python3`. But Anaconda installs both `python3` and `python`. So if you have Anaconda installed, you'll also have a `python`, `pip`, `python3`, and a `pip3` (located where ever Anaconda is installed). But unlike macOS 12.2 and earlier, `python` and `pip` point to `python3` and `pip3`, respectively.
 
 ### PATH
 
@@ -36,9 +36,9 @@ If you install the official Python, there is an installer option, "Shell profile
 
 If you install Homebrew it will instruct you to modify your PATH yourself (by modifying `~/.zprofile`).
 
-If you install Anaconda, there is an installer option to also fix the PATH, in this case by modifying `~/.zshrc`. Because `~/.zshrc` runs after` ~/.zprofile`, Anaconda will modify the PATH last, meaning its python will take precedence (tricky them) over all other pythons that are installed. If you want to change this, you need to modify the PATH variable yourself.
+If you install Anaconda, there is an installer option to also fix the PATH, in this case by modifying `~/.zshrc`. Because `~/.zshrc` runs after `~/.zprofile`, Anaconda will modify the PATH last, meaning its python will take precedence (tricky them) over all other pythons that are installed. If you want to change this, you need to modify the PATH variable yourself.
 
-The problem with all of these installers is that it only fixes the PATH for the currently logged in user.
+The problem with all of these installers is that it only fixes the PATH for the currently logged-in user.
 
 ### `/etc/paths.d`
 
@@ -81,4 +81,4 @@ You can find which `python-jamf` you are using by executing `pip3 show python-ja
 
 However, I just noticed that if you install `jctl` with `pip3`, the `#!/usr/bin/env python3` at the top of the jctl file is changed! There is so much going on here. I think it's a huge mess. I've been bumping into this problem for years and I always solved it by removing every Python on my computer I could find and start over. I did all of this research to write this page and now I know what is going on.
 
-Using a [Python virtual environment](https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/More#virtual-environments) solves all of these problems for you. We are still learning how to use these. Otherwise we'd just have our instructions default to these instructions.
+Using a [Python virtual environment](https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/More#virtual-environments) solves all of these problems for you. We are still learning how to use these. Otherwise, we'd just have our instructions default to these instructions.
