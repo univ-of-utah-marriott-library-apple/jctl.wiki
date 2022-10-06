@@ -4,12 +4,20 @@ Skip this if you have Python and your paths are all set up correctly.
 
 It is October 2022, the latest macOS is 12.6. There are so many ways to install Python on macOS. And it is all very confusing. Here's an attempt to explain it a little.
 
+#### Apple Command Line Developer Tools
 Starting with macOS 12.3 Monterey, [macOS no longer includes Python](https://www.jamf.com/blog/python2-is-gone-apple-macos/). However, macOS does come with `/usr/bin/python3`, which is a stub that asks if you want to install the command line developer tools. Executing `/usr/bin/python3` and proceeding with the prompt is one way to get Python. Basically `/usr/bin/python3` will be replaced with a real version of Python. Starting in macOS 12.5 Apple updated `/usr/bin/python3` to 3.9.6, which isn't that old (macOS 12.4 had 3.8.9).
 
+<p align="center">
+<img src="https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/images/apple_command_line_tools_python_install.png" alt="Apple Command Line Developer Tools Install">
+</p>
+
+#### python.org
 You can also install Python using the [official installer](https://www.python.org/downloads/macos/). As of October 2022, it installs Python 3.10.7. If you do it this way, it will be located at `/Library/Frameworks/Python.framework/Versions/3.10/bin/python3`.
 
+#### Anaconda
 You can also install Python by installing [Anaconda](https://www.anaconda.com/products/distribution) (or one of its derivate projects). If you do it this way, it will be located either in `/opt/anaconda/bin/` or in the user home directory in `~/opt/anaconda/bin`. Anaconda 2022.05 installs Python 3.9.12.
 
+#### Homebrew
 If you have already installed [Homebrew](https://brew.sh/), you can install it with that (`brew install python`). In this case it will be located in `/opt/homebrew/bin/python3` on an Apple Silicon Mac, or `/usr/local/bin/python3` if it's Intel. As of October 2022, Homebrew installs Python 3.10.6.
 
 ### `python` vs `python3`
