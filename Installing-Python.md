@@ -52,9 +52,11 @@ The real solution is that Apple needs to change `path_helper` to put `/etc/paths
 
 Sad. I really liked `/etc/paths.d` and there are several tools that use it (like XQuartz). But hey, I'm a Systems Administrator, I can fix this. Put this in your shell startup scripts (like `/etc/zprofile`)! LOL
 
-	export PATH=`echo $PATH | sed -e 's#/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:##g'`:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+	export PATH=`echo $PATH | sed -e 's#\(/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin\):\(.*\)#\2:\1#g'`
 
-Problem solved.
+The next problem is that the order that the items are added isn't alphabetical ([because of APFS](https://www.softec.lu/site/DevelopersCorner/MasteringThePathHelper)?).
+
+There's also an [open-source replacement](https://github.com/yb66/path_helper).
 
 ### Where is `python-jamf` installed?
 
