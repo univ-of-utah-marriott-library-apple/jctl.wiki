@@ -16,7 +16,7 @@ If you have already installed [Homebrew](https://brew.sh/), you can install it w
 
 Are you confused yet? If not, then let's talk about the difference between the `python` and `python3` binaries. Up until macOS 12.3, Apple shipped `/usr/bin/python` and it was Python 2. Starting in macOS 12.3, Apple removed it. There's a `/usr/bin/python3` but not a `/usr/bin/python`.
 
-Apple's Command Line tools, the official Python, and Brew only install `python3`. But Anaconda installs both `python3` and `python`. So if you have Anaconda installed, you'll also have a `python`, `pip`, `python3` and a `pip3` (located where ever Anaconda is installed). But unlike macOS 12.2 and earlier, `python` and `pip` point to `python3` and `pip3`, respectively.
+Apple's Command Line tools, the official Python, and Homebrew only install `python3`. But Anaconda installs both `python3` and `python`. So if you have Anaconda installed, you'll also have a `python`, `pip`, `python3` and a `pip3` (located where ever Anaconda is installed). But unlike macOS 12.2 and earlier, `python` and `pip` point to `python3` and `pip3`, respectively.
 
 ### PATH
 
@@ -60,7 +60,7 @@ Problem solved.
 
 Why does this all matter?
 
-Each version of Python has a library folder associated with it. Apple's Command Line Tools python has a library folder (`/Library/Python/3.9/site-packages`). The official Python has its library folder (`/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages`). Anaconda has a library folder (`/opt/ancaonda3/lib/python3.9/site-packages` or `~/opt/ancaonda3/lib/python3.9/site-packages`). The same with Brew's Python.
+Each version of Python has a library folder associated with it. Apple's Command Line Tools python has a library folder (`/Library/Python/3.9/site-packages`). The official Python has its library folder (`/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages`). Anaconda has a library folder (`/opt/ancaonda3/lib/python3.9/site-packages` or `~/opt/ancaonda3/lib/python3.9/site-packages`). The same with Homebrew's Python.
 
 If you execute the wrong Python, you'll get this error.
 
