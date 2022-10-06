@@ -4,7 +4,7 @@ Skip this if you have Python and your paths are all setup correctly.
 
 It is October, 2022, the latest macOS is 12.6. There are so many ways to install Python on macOS. And it is all very confusing. Here's an attempt to explain it a little.
 
-Starting with macOS 12.3 Monterey, [macOS no longer includes Python](https://www.jamf.com/blog/python2-is-gone-apple-macos/). However, macOS does come with` /usr/bin/python3`, which is a stub that asks if you want to install the command line developer tools. Executing `/usr/bin/python3` and proceeding with the prompt is one way to get Python. Basically `/usr/bin/python3` will be replaced with a real version of python. Starting in macOS 12.5 Apple updated /usr/bin/python3 to 3.9.6, which isn't that old (macOS 12.4 had 3.8.9).
+Starting with macOS 12.3 Monterey, [macOS no longer includes Python](https://www.jamf.com/blog/python2-is-gone-apple-macos/). However, macOS does come with` /usr/bin/python3`, which is a stub that asks if you want to install the command line developer tools. Executing `/usr/bin/python3` and proceeding with the prompt is one way to get Python. Basically `/usr/bin/python3` will be replaced with a real version of Python. Starting in macOS 12.5 Apple updated `/usr/bin/python3` to 3.9.6, which isn't that old (macOS 12.4 had 3.8.9).
 
 You can also install Python using the [official installer](https://www.python.org/downloads/macos/). As of October, 2022, it installs Python 3.10.7. If you do it this way, it will be located at `/Library/Frameworks/Python.framework/Versions/3.10/bin/python3`.
 
@@ -14,13 +14,13 @@ If you have already installed [Homebrew](https://brew.sh/), you can install it w
 
 ### `python` vs `python3`
 
-Are you confused yet? If not, then let's talk about the difference between the `python` and `python3` binaries. Up until macOS 12.3, the default `python` referred to `/usr/bin/python`, which was Python 2. Apple removed this in 12.3. So starting in macOS 12.3, there's a `python3` but not a `python`. Apple's Command Line tools, the official Python, and Brew only install `python3`. But Anaconda installs both `python3` and `python`. So if you have Anaconda installed, you'll also have a `python` and `pip`. But unlike the earlier macOS 12.2 and earlier, these python's point to `python3`.
+Are you confused yet? If not, then let's talk about the difference between the `python` and `python3` binaries. Up until macOS 12.3, the default `python` referred to `/usr/bin/python`, which was Python 2. Apple removed this in 12.3. So starting in macOS 12.3, there's a `python3` but not a `python`. Apple's Command Line tools, the official Python, and Brew only install `python3`. But Anaconda installs both `python3` and `python`. So if you have Anaconda installed, you'll also have a `python`, `pip`, `python3` and a `pip3`. But unlike the earlier macOS 12.2 and earlier, `python` and `pip` point to `python3` and `pip3`, respectively.
 
 ### PATH
 
-If you're still not confused, let's talk about the PATH environment variable. When I first learned Unix and heard the 2 words, "environment variable", I wondered what the climate and outside weather had to do with the computer. It took me a while to figure out it simply meant a variable in the Terminal window that only lasted as long as the Terminal window.
+If you're still not confused, let's talk about the PATH environment variable. When I first learned Unix and heard the 2 words, "environment variable", I wondered what the climate and outside weather had to do with the computer. It took me a while to figure out it simply meant a variable in the Terminal window that only lasted as long as the Terminal window (each window is a different "environment").
 
-The PATH environment variable tells the shell to know where to look for binaries. By default the PATH is set to "`/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin`" (this is set in `/etc/paths`). So if you type `python3` in the Terminal, it will look in each of these locations, in order, for an executable named `python3`. The first one it finds is the one it will use.
+The PATH environment variable tells the shell where to look for binaries. By default, the PATH is set to "`/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin`" (this is set in `/etc/paths`). So if you type `python3` in the Terminal, it will look in each of these locations, in order, for an executable named `python3`. The first one it finds is the one it will use.
 
 - `/usr/local/bin`
 - `/usr/bin`
@@ -32,17 +32,25 @@ You can find out which `python3` is going to be executed by typing `which python
 
 If you install the official Python, there is an installer option, "Shell profile updater", which will add "`/Library/Frameworks/Python.framework/Versions/3.10/bin/`" to the PATH by modifying the file `~/.zprofile`.
 
-If you install Homebrew it will instruct you to modify your path yourself (by modifying `~/.zprofile`).
+If you install Homebrew it will instruct you to modify your PATH yourself (by modifying `~/.zprofile`).
 
-If you install Anaconda, there is an installer option to also fix the path, in this case by modifying `~/.zshrc`. Because `~/.zshrc` runs after` ~/.zprofile`, Anaconda will modify the PATH last, meaning its python will take precedence (tricky them) over all other pythons that are installed. If you want to change this, you need to modify the PATH variable yourself.
+If you install Anaconda, there is an installer option to also fix the PATH, in this case by modifying `~/.zshrc`. Because `~/.zshrc` runs after` ~/.zprofile`, Anaconda will modify the PATH last, meaning its python will take precedence (tricky them) over all other pythons that are installed. If you want to change this, you need to modify the PATH variable yourself.
+
+The problem with all of these installers is that it only fixes the PATH for the currently logged in user.
 
 ### /etc/paths.d
 
-Apple has this cool mechanism that if you put a path in a file in /etc/paths.d then it will be automatically added to every user and every shell by calling /usr/libexec/path_helper (which is called by /etc/zprofile). However, the default paths are always first. That means that Apple's `/usr/bin/python3` will be found before the offical Python or Anaconda's `python3`. Homebrew on Intel installs `/usr/local/bin/python3`, which comes before Apple's.
+Apple has this cool mechanism that if you put a custom path in a file in /etc/paths.d then it will be automatically added to every user and every shell by calling `/usr/libexec/path_helper` (which is called by the shell startup scripts). However, the default paths are always first. That means if you modify the PATH using /etc/paths.d (instead of ~/.zshrc and ~/.zprofile) that Apple's `/usr/bin/python3` will be found before the official Python or Anaconda's `python3`. Homebrew on Intel installs `/usr/local/bin/python3`, which comes before Apple's.
 
-Basically, you can't use /etc/paths.d to override the `python3` installed by Apple or Homebrew on Intel. If you want a different `python3`, you have to specify it in /etc/zprofile, /etc/zshrc, ~/.zprofile, or ~/.zshrc.
+Basically, you can't use /etc/paths.d to set the PATH. The `python3` installed by Homebrew on Intel or Apple will always win. We could vilify [Homebrew](https://gist.github.com/pudquick/29bc95b6c49703992981864e48f8e341) but Apple is also guilty. If you want a different `python3`, you have to specify it in /etc/zprofile, /etc/zshrc, ~/.zprofile, or ~/.zshrc.
 
-Sad.
+The real solution is that Apple needs to change `path_helper` to put /etc/paths.d *before* the default PATH. I don't have a perfect memory but I'm pretty sure that everything I've read about modifying the PATH variable looks like this: `export PATH="/custom/location:$PATH"`, which puts the customizations first. `path_helper` is basically doing this: `export PATH="$PATH:/custom/location"`, which kind of defaults the whole purpose.
+
+Sad. I really liked /etc/paths.d and there are several tools that use it (like XQuartz). But hey, I'm a Systems Administrator, I can fix this. Put this in your shell startup scripts (like /etc/zprofile)! LOL
+
+	export PATH=`echo $PATH | sed -e 's#/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:##g'`:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+
+Problem solved.
 
 ### Where is `python-jamf` installed?
 
