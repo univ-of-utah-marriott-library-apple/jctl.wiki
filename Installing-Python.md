@@ -88,7 +88,7 @@ ModuleNotFoundError: No module named 'jamf'
 You can find which `python-jamf` you are using by executing `pip3 show python-jamf`.
 
 <p align="center">
-<img src="https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/images/wheres_waldo.png.png" alt="Where's python-jamf?" width="75%" height="75%">
+<img src="https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/images/wheres_waldo.png" alt="Where's python-jamf?" width="75%" height="75%">
 </p>
 
 ### `/usr/bin/env python3`
