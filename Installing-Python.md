@@ -31,7 +31,7 @@ Apple's Command Line tools, the official Python, and Homebrew only install `pyth
 If you're still not confused, let's talk about the PATH environment variable. When I first learned Unix and heard the 2 words, "environment variable", I wondered what the climate and outside weather had to do with the computer. It took me a while to figure out it simply meant a variable in the Terminal window that only lasted as long as the Terminal window (each window is a different "environment").
 
 <p align="center">
-<img src="https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/images/apple_command_line_tools_python_install.png" alt="Apple Command Line Developer Tools Install" width="100%" height="100%">
+<img src="https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/images/choose_my_path" alt="Choose PATH Environment Variable" width="100%" height="100%">
 </p>
 
 The PATH environment variable tells the shell where to look for binaries. By default, the PATH is set to "`/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin`" (this is set in `/etc/paths`). So if you type `python3` in the Terminal, it will look in each of these locations, in order, for an executable named `python3`. The first one it finds is the one it will use.
