@@ -1,5 +1,7 @@
 ## Installing
 
+[Installing Python](./Installing-Python) deserves its own page. Please read that if you need help with it.
+
 ```bash
 sudo pip3 install jctl
 ```
