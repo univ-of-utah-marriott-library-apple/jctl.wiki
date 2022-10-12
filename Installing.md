@@ -1,10 +1,12 @@
 ## Installing
 
-[Installing Python](./Installing-Python) deserves its own page. Please read that if you need help with it. Installing Xcode or Homebrew also installs Python. When Python is installed you can install it with this simple command. You can also install it into a [virtual environment](https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/More#virtual-environments) (which will eventually become the install method we recommend, once we learn more about it).
+There are several ways you can install `jctl`. Below is the easiest, but it requires sudo rights. You should be able to remove sudo and install it just in your user account. You can also install it into a [virtual environment](https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/More#virtual-environments) (which will eventually become the install method we recommend, once we learn more about it).
 
 ```bash
 sudo pip3 install jctl
 ```
+
+When you run the above command, you may be prompted to install Python. We wrote a page on [install Python](./Installing-Python) because you might have issues. Once `jctl` is installed, you can set it up.
 
 - On your Jamf Pro server create a Jamf Pro API User
 - Configure: `conf-python-jamf`
