@@ -2,6 +2,8 @@
 
 [Installing Python](./Installing-Python) deserves its own page. Please read that if you need help with it.
 
+Once Python is installed, you can install jctl.
+
 ```bash
 sudo pip3 install jctl
 ```
