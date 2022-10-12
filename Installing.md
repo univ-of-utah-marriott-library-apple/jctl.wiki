@@ -1,6 +1,6 @@
 ## Installing
 
-[Installing Python](./Installing-Python) deserves its own page. Please read that if you need help with it. Installing Xcode or Homebrew also installs Python.
+[Installing Python](./Installing-Python) deserves its own page. Please read that if you need help with it. Installing Xcode or Homebrew also installs Python. When Python is installed you can install it with this simple command. You can also install it into a [virtual environment](https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/More#virtual-environments) (which will eventually become the install method we recommend, once we learn more about it).
 
 ```bash
 sudo pip3 install jctl
