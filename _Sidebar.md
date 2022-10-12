@@ -10,7 +10,7 @@
   - [Version](./Installing#version)
   - [Custom Preferences](./Installing#custom-preferences)
 - [Installing Python](./Installing-Python)
-  - [Installing Python on macOS](./Installing-Python#Installing-Python-on-macOS]
+  - [Installing Python on macOS](./Installing-Python#Installing-Python-on-macOS)
   - [python vs python3](./Installing-Python#python-vs-python3)
   - [PATH](./Installing-Python#PATH)
   - [/etc/paths.d](./Installing-Python#etcpaths.d)
