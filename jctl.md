@@ -405,3 +405,109 @@ Print computer information based on an advanced computer search (I'm thinking of
 ```
 jctl computers -i `jctl advancedcomputersearches -r SOME_REGEX -p computers/computer/id -j | jq '.[] | to_entries[] | .value | join(" ")'| sed -e 's/"//g'`
 ```
+
+### Path Quirkiness
+
+Right now, there is a slight quirkiness with how paths work. You can see this by comparing the search path for jctl and the search path for jq.
+
+Notice that `jq` requires you to indicate when there's an array, which happens after partitions and partition.
+
+```
+> jctl computers -r REGEX -l -j | jq ".[].hardware.storage.device.partitions[].partition[] | [.name, .size]"
+[
+  "Macintosh HD (Boot Partition)",
+  "494384"
+]
+[
+  "Data",
+  "494384"
+]
+```
+
+`jctl` just ignores arrays and throws all of the results into an array at the end. This is the output of jctl 1.1.19.
+
+```
+> jctl computers -r REGEX -p hardware/storage/device/partitions/partition/name -p hardware/storage/device/partitions/partition/size -j | jq .
+[
+  {
+    "hardware/storage/device/partitions/partition/name": [
+      [
+        "Macintosh HD (Boot Partition)",
+        "Data"
+      ]
+    ],
+    "hardware/storage/device/partitions/partition/size": [
+      [
+        "494384",
+        "494384"
+      ]
+    ]
+  }
+]
+```
+
+This is the output of jctl 1.1.20 (not released as of Jan 26, 2023).
+
+```
+> jctl computers -r REGEX -p hardware/storage/device/partitions/partition/name -p hardware/storage/device/partitions/partition/size -j | jq .
+[
+  {
+    "hardware": {
+      "storage": {
+        "device": {
+          "partitions": {
+            "partition": {
+              "name": [
+                [
+                  "Macintosh HD (Boot Partition)",
+                  "Data"
+                ]
+              ],
+              "size": [
+                [
+                  "494384",
+                  "494384"
+                ]
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+]
+```
+
+Ideally, this is what we want the output to look like, which is the same as jq, except we use "/" instead of ".".
+
+```
+> jctl computers -r REGEX -p hardware/storage/device/partitions[]/partition[]/name -p hardware/storage/device/partitions/partition/size -j | jq .
+[
+  {
+    "hardware": {
+      "storage": {
+        "device": {
+          "partitions": {
+            [
+              {
+                "partition": [
+                  {
+                    "name": "Macintosh HD (Boot Partition)",
+                    "size": "494384"
+                  },
+                  {
+                    "name": "Data"
+                    "size": "494384"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+]
+```
+
+But honestly, I'm wondering if we should do it because you should just use `jq`! It's so much more powerful at organizing the data.
