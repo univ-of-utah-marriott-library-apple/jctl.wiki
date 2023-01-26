@@ -389,3 +389,19 @@ Are you sure you want to create a PatchPolicy named "SS" [y/n]? y
 I've created 2 policies, one named Auto and one SS (for self service).
 
 If you see the error "Conflict: Error: 5.8.4 (2421) is not a recognized version for the software title", make sure you have the right id for Zoom (see the above step).
+
+## Using with jq
+
+The -j flag outputs json. This is extremely useful when used with `[jq](https://stedolan.github.io/jq/)`. Here are some examples of using `jctl` with `jq`.
+
+Print all of the computer information in readable json.
+
+```
+jctl computers -l -j | jq
+```
+
+Print computer information based on an advanced computer search (I'm thinking of building this into `jctl` but it's possible now with `jq`).
+
+```
+jctl computers -i `jctl advancedcomputersearches -r SOME_REGEX -p computers/computer/id -j | jq '.[] | to_entries[] | .value | join(" ")'| sed -e 's/"//g'`
+```
