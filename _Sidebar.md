@@ -26,6 +26,7 @@
   - [Delete](./jctl#delete)
   - [Subcommands](./jctl#subcommands)
   - [Jumpstarting a Jamf Pro Server](./jctl#jumpstarting-a-jamf-pro-server)
+  - [Using with jq](./jctl#using-with-jq)
 - [pkgctl](./pkgctl)
   - [Introduction](./pkgctl#introduction)
   - [Getting Help](./pkgctl#getting-help)
