@@ -496,7 +496,7 @@ Ideally, this is what we want the output to look like, which is closer to how `j
                     "size": "494384"
                   },
                   {
-                    "name": "Data"
+                    "name": "Data",
                     "size": "494384"
                   }
                 ]
