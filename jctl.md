@@ -397,7 +397,7 @@ The -j flag outputs json. This is extremely useful when used with `[jq](https://
 Print all of the computer information in readable json.
 
 ```
-jctl computers -l -j | jq
+jctl computers -l -j | jq .
 ```
 
 Print computer information based on an advanced computer search (I'm thinking of building this into `jctl` but it's possible now with `jq`).
