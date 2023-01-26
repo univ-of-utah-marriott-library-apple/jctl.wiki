@@ -392,7 +392,7 @@ If you see the error "Conflict: Error: 5.8.4 (2421) is not a recognized version 
 
 ## Using with jq
 
-The -j flag outputs json. This is extremely useful when used with `[jq](https://stedolan.github.io/jq/)`. Here are some examples of using `jctl` with `jq`.
+The -j flag outputs json. This is extremely useful when used with `(jq)[https://stedolan.github.io/jq/]`. Here are some examples of using `jctl` with `jq`.
 
 Print all of the computer information in readable json.
 
@@ -408,7 +408,7 @@ jctl computers -i `jctl advancedcomputersearches -r SOME_REGEX -p computers/comp
 
 ### Path Quirkiness
 
-Right now, there is a slight quirkiness with how paths work. You can see this by comparing the search path for jctl and the search path for jq.
+Right now, there is a slight quirkiness with how paths work. You can see this by comparing the search path for `jctl` and the search path for `jq`.
 
 Notice that `jq` requires you to indicate when there's an array, which happens after partitions and partition.
 
@@ -424,7 +424,7 @@ Notice that `jq` requires you to indicate when there's an array, which happens a
 ]
 ```
 
-`jctl` just ignores arrays and throws all of the results into an array at the end. This is the output of jctl 1.1.19.
+`jctl` just ignores arrays and throws all of the results into an array at the end. This is the output of `jctl` 1.1.19.
 
 ```
 > jctl computers -r REGEX -p hardware/storage/device/partitions/partition/name -p hardware/storage/device/partitions/partition/size -j | jq .
@@ -446,7 +446,7 @@ Notice that `jq` requires you to indicate when there's an array, which happens a
 ]
 ```
 
-This is the output of jctl 1.1.20 (not released as of Jan 26, 2023).
+This is the output of `jctl` 1.1.20 (not released as of Jan 26, 2023).
 
 ```
 > jctl computers -r REGEX -p hardware/storage/device/partitions/partition/name -p hardware/storage/device/partitions/partition/size -j | jq .
@@ -478,7 +478,7 @@ This is the output of jctl 1.1.20 (not released as of Jan 26, 2023).
 ]
 ```
 
-Ideally, this is what we want the output to look like, which is the same as jq, except we use "/" instead of ".".
+Ideally, this is what we want the output to look like, which is closer to how `jq` works.
 
 ```
 > jctl computers -r REGEX -p hardware/storage/device/partitions[]/partition[]/name -p hardware/storage/device/partitions/partition/size -j | jq .
@@ -510,4 +510,4 @@ Ideally, this is what we want the output to look like, which is the same as jq, 
 ]
 ```
 
-But honestly, I'm wondering if we should do it because you should just use `jq`! It's so much more powerful at organizing the data.
+Either way, you should just use `jq`! It's so powerful at organizing the data.
