@@ -90,29 +90,43 @@ To print the names of all records of a specific type just specify the record typ
 
 	jctl computers
 
+### Search by name or id
+
 To print the name of just one record, you search by name (`-n`) or id (`-i`).
 
 	jctl computers -n mac_pro
 
 	jctl computers -i 14
 
+### Search name with regular expression
+
 To filter records by regular expression use `-r`.
 
 	jctl computers -r "^mac\d"
+
+### Print all of the data
 
 To print all of the data add `-l` (for long).
 
 	jctl computers -r "^mac\d" -l
 
+### Searching through the data
+
 To search for a specific value in a record use `-s`.
 
 	jctl policies -s self_service/self_service_icon==None
+
+Find all policies that are run at startup.
+
+	jctl policies -s general/trigger_startup==true
 
 Search operators include ==, !=, and for regular expressions, there is =~ and !=~ (~= still works but is deprecated).
 
 You can use multiple searches but they are all "and" searches. So the following will find policies that have "Prod" and "Once" in their name.
 
 	jctl policies -s general/name=~Prod -s general/name=~Once
+
+### Printing specific data
 
 To print specific values use `-p`.
 
@@ -121,10 +135,6 @@ To print specific values use `-p`.
 Print the policy name, category, and other trigger (as json).
 
 	jctl policies -p general/name -p general/category/name -p general/trigger_other -j
-
-Find all policies that are run at startup
-
-	jctl policies -s general/trigger_startup==true
 
 View all of the policy self-service descriptions.
 
