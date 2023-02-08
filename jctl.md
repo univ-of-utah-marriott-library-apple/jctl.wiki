@@ -110,6 +110,10 @@ To search for a specific value in a record use `-s`.
 
 Search operators include ==, !=, and for regular expressions, there is =~ and !=~ (~= still works but is deprecated).
 
+You can use multiple searches but they are all "and" searches.
+
+	jctl policies -s general/name=~Production -s general/name=~Once
+
 To print specific values use `-p`.
 
 	jctl policies -p self_service/self_service_icon
