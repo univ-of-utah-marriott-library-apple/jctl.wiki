@@ -1,6 +1,6 @@
 ## Introduction
 
-`jctl` is a generic CRUD (create, read, update, delete) utility for Jamf Pro records. `jctl` also includes some functionality aimed for specific record types using `-S` but for now it's main usage is for CRUD operations. No matter which operation you're performing, the basic syntax is as follows.
+`jctl` is a generic CRUD (create, read, update, delete) utility for Jamf Pro records. `jctl` also includes some functionality aimed at specific record types using `-S` but for now its main usage is for CRUD operations. No matter which operation you're performing, the basic syntax is as follows.
 
 	jctl <plural_record_type> (-cud) (options)
 
@@ -80,7 +80,7 @@ For examples please see https://github.com/univ-of-utah-marriott-library-apple/j
 
 All of the following examples were created by running `jctl <record_type>`, finding a record, printing the long form of the record `jctl <record_type> -n <name> -l`, and then finding the specific data that we wanted to work with. This is kind of the intended workflow.
 
-Why? Because we didn't want to write API's to change all of this data. We wanted it to be completely generic so that you aren't limited by an API that depends on us writing and maintaining. Yes, this exposes all of the guts of Jamf Pro to you, but we think we've done it in a way that can be digested (as opposed to doing this with `curl` or something else).
+Why? Because we didn't want to write APIs to change all of this data. We wanted it to be completely generic so that you aren't limited by an API that depends on us writing and maintaining. Yes, this exposes all of the guts of Jamf Pro to you, but we think we've done it in a way that can be digested (as opposed to doing this with `curl` or something else).
 
 ## Read
 
@@ -108,7 +108,7 @@ To search for a specific value in a record use `-s`.
 
 	jctl policies -s self_service/self_service_icon==None
 
-Search operators include ==, !=, and ~= (for regular expression search).
+Search operators include ==, !=, and for regular expressions, there is =~ and !=~ (~= still works but is deprecated).
 
 To print specific values use `-p`.
 
@@ -122,7 +122,7 @@ Find all policies that are run at startup
 
 	jctl policies -s general/trigger_startup==true
 
-View all of the policy self service descriptions.
+View all of the policy self-service descriptions.
 
 	jctl policies -p general/name -p self_service/self_service_description -j
 
@@ -162,14 +162,14 @@ Update a policy computer group.
 
 	jctl policies -p general/name -p scope -s scope/computer_groups==None -s scope/departments==None -s scope/all_computers==false -s scope/computers==None -u scope/computer_groups="{'computer_group': {'id': '872', 'name': 'Students'}}"
 
-Change a policy self service description.
+Change a policy self-service description.
 
 	jctl policies -n "Install Brave" -u self_service/self_service_description="Brave 901.15.99"
 
 
 ## Delete
 
-Warning, moments after this feature was added a Jamf Pro server had to be restored from backup (in excitement someone forgot to add the `-C dev_server.plist` option). If you don't filter, `-d` will delete all records of the specified type. Since the feature was added a confirmation was also added. It can be bypassed with the intentionally long flag `--use-the-force-luke` and an additional warning can be bypassed by adding `--quiet-as-a-mouse` and a delay can be bypassed by adding `--andele-andele`. These flags are really only for scripts and so they're intentionally long and have no shortcuts. I hope your script doesn't have any bugs. You have been warned.
+Warning, moments after this feature was added a Jamf Pro server had to be restored from backup (in excitement someone forgot to add the `-C dev_server.plist` option). If you don't filter, `-d` will delete all records of the specified type. Since the feature was added, a confirmation was also added. It can be bypassed with the intentionally long flag `--use-the-force-luke` and an additional warning can be bypassed by adding `--quiet-as-a-mouse` and a delay can be bypassed by adding `--andele-andele`. These flags are really only for scripts and so they're intentionally long and have no shortcuts. I hope your script doesn't have any bugs. You have been warned.
 
 This will delete all computers after asking for confirmation.
 
@@ -181,7 +181,7 @@ Delete all computers that have not contacted the server since 2020.
 
 ## Subcommands
 
-To display the subcommmands that can be executed with a command with `jctl` you can enter the following arguments:
+To display the subcommands that can be executed with a command with `jctl` you can enter the following arguments:
 
 ```
 jctl [RECORD] -S
@@ -208,7 +208,7 @@ Print a script that looks good (named msupdate.sh).
 
 	 jctl scripts -n msupdate.sh -S script_contents
 
-Show the policies, patch policies, and computer groups that a package is referenced by. NOTE: because this command download a lot data from the server, it takes a long time before anything is shown.
+Show the policies, patch policies, and computer groups that a package is referenced by. NOTE: Because this command downloads a lot of data from the server, it takes a long time before anything is shown.
 
 	jctl packages -S usage
 
@@ -263,7 +263,7 @@ Because I'm modifying the server, it will ask for confirmation first.
 
 ### Create Zoom package records
 
-If you don't already have packages uploaded to your server, for purposes of this example, we can create some placeholder package records. They wont actually have packages.
+If you don't already have packages uploaded to your server, for purposes of this example, we can create some placeholder package records. They won't actually have packages.
 
 I need to print the versions for Zoom and use those in my package names (for the naming convention).
 
@@ -276,7 +276,7 @@ Zoom Client for Meetings
 ...
 ```
 
-I used -r, to search names by regular expression, so that I wouldn't have to type out the full name for Zoom.
+I used -r, to search names by regular expression so that I wouldn't have to type out the full name for Zoom.
 
 Parenthesis are in the Jamf data and can't be changed but python-jamf replaces the parenthesis so it's easier to manage.
 
@@ -326,7 +326,7 @@ Here it says it found the 3 Zoom packages and it went ahead and defined them.
 
 ```
 % pkgctl -p
-Updating patch definiations...
+Updating patch definitions...
 Matched Zoom-5.8.4 (2421).pkg
 Matched Zoom-5.8.3 (2240).pkg
 Matched Zoom-5.8.1 (1983).pkg
@@ -350,7 +350,7 @@ Zoom Client for Meetings
 
 ### Get Zoom Details
 
-Now let's create a policy for Zoom. First, we need the id of the software title. Here I print out all the details with -l (for long, like ls -l) so I can get the id. In this case it's 1. (Note, the source_id is also 1 but it refers to something else.)
+Now let's create a policy for Zoom. First, we need the id of the software title. Here I print out all the details with -l (for long, like ls -l) so I can get the id. In this case, it's 1. (Note, the source_id is also 1 but it refers to something else.)
 
 ```
 % jctl patchsoftwaretitles -r Zoom -l
