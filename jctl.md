@@ -110,9 +110,9 @@ To search for a specific value in a record use `-s`.
 
 Search operators include ==, !=, and for regular expressions, there is =~ and !=~ (~= still works but is deprecated).
 
-You can use multiple searches but they are all "and" searches.
+You can use multiple searches but they are all "and" searches. So the following will find policies that have "Prod" and "Once" in their name.
 
-	jctl policies -s general/name=~Production -s general/name=~Once
+	jctl policies -s general/name=~Prod -s general/name=~Once
 
 To print specific values use `-p`.
 
