@@ -1,6 +1,5 @@
 ## Quick Start
 
-### Install
 We recommend using pipenv to install jctl as pipenv creates a virtual environment with a self contained site directory containing Python and Python-Jamf.
 
 ## Installing jctl
