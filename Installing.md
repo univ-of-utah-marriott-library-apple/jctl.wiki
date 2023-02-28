@@ -23,7 +23,7 @@ For more details on the steps see below...
 
 To uninstall Python Jamf from the virtual environment.
 
-- Exit the current session and allow the session to be saved.
+- Exit the current virtual environment session and allow the session to be saved.
 - Move to the folder that holds your Pipfile: `cd jctl`
 - Uninstall Module: `pipenv uninstall python-jamf` and `pipenv uninstall jctl`
 
@@ -141,7 +141,7 @@ Everything that applies to `python-jamf` also applies to `jctl`. Please see the 
 
 To uninstall Python Jamf from the virtual environment.
 
-- Exit the current session and allow the session to be saved.
+- Exit the current virtual environment session and allow the session to be saved.
 - Move to the folder that holds your Pipfile: `cd jctl`
 - Upgrade Module & Requirements: `pipenv uninstall jctl`
 - Reactivate the virtual environment: `pipenv shell`
@@ -152,7 +152,7 @@ The virtual environment is now missing Python-Jamf and jctl from the python libr
 
 When a new version of Python Jamf comes out it is simple to upgrade the virtual environment to the latest version.
 
-- Exit the current session and allow the session to be saved.
+- Exit the current virtual environment session and allow the session to be saved.
 - Move to the folder that holds your Pipfile: `cd jctl`
 - Upgrade Module & Requirements: `pipenv update jctl`
 - Reactivate the virtual environment: `pipenv shell`
