@@ -4,6 +4,7 @@
   - [What are python-jamf & jctl](./Home#what-are-python-jamf-and-jctl)
   - [Getting Help](./Home#getting-help)
 - [Installing](./Installing)
+  - [QuickStart](./Installing#QuickStart)
   - [Installing](./Installing#installing)
   - [Uninstalling](./Installing#uninstalling)
   - [Upgrading](./Installing#upgrading)
