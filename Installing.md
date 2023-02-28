@@ -157,7 +157,6 @@ When a new version of Python Jamf comes out it is simple to upgrade the virtual 
 - Upgrade Module & Requirements: `pipenv update jctl`
 - Reactivate the virtual environment: `pipenv shell`
 
-
 ## Version
 
 To display the version of `jctl` installed, run the following command:
@@ -173,6 +172,16 @@ jctl --version
 jctl 1.1.15
 python_jamf 0.7.3 (0.6.9 required)
 ```
+
+### Create an API User
+
+To use `python-jamf` you'll need to create a service account that will interact with the Jamf Pro API. It is recommended to create a user name that describes its purpose, something like `python-jamf` or `jctl`, which you can do in the Jamf Pro administrative web interface located at:
+
+**Settings > System Settings > Jamf Pro User Accounts and Groups**
+
+[[https://github.com/univ-of-utah-marriott-library-apple/python-jamf/wiki/images/jamf_pro-user_accounts_and_groups_example.png]]
+
+
 
 ## Custom Preferences
 
