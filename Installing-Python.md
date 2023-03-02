@@ -66,7 +66,7 @@ Sad. I really liked `/etc/paths.d` and there are several tools that use it (like
 
 	export PATH=`echo $PATH | sed -e 's#\(/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin\):\(.*\)#\2:\1#g'`
 
-The next problem with /etc/paths.d is that they can't be ordered ([because of APFS](https://www.softec.lu/site/DevelopersCorner/MasteringThePathHelper)?). So you have no idea what will have precendence.
+The next problem with /etc/paths.d is that they can't be ordered ([because of APFS](https://www.softec.lu/site/DevelopersCorner/MasteringThePathHelper)?). So you have no idea what will have precedence.
 
 As a side note, there is an [open-source replacement](https://github.com/yb66/path_helper).
 
@@ -97,6 +97,6 @@ You can find which `python-jamf` you are using by executing `pip3 show python-ja
 
 `/usr/bin/env` basically checks the PATH variable for `python3` and runs that. So your PATH being correct is crucial for `jctl` to work.
 
-However, I just noticed that if you install `jctl` with `pip3`, the `#!/usr/bin/env python3` at the top of the jctl file is changed! There is so much going on here. I think it's a huge mess. I've been bumping into this problem for years and I always solved it by removing every Python on my computer I could find and start over. I did all of this research to write this page and now I know what is going on.
+However, I just noticed that if you install `jctl` with `pip3`, the `#!/usr/bin/env python3` at the top of the jctl file is changed! There is so much going on here. I think it's a huge mess. I've been bumping into Python installer problems for years and I always solved them by removing every Python on my computer I could find and starting over.
 
-Using a [Python virtual environment](https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/More#virtual-environments) solves all of these problems for you. We are still learning how to use these. Otherwise, we'd just have our instructions default to these instructions.
+Using a [Python virtual environment](https://github.com/univ-of-utah-marriott-library-apple/jctl/wiki/Installing) solves all of these problems for you. It's now March 2023 and we switched our instructions to use pipenv, which manages virtual environments. So this page is still here because the pain from years of struggling and having to figure all of this out is still fresh and we're not ready to forget yet.
