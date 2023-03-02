@@ -60,15 +60,15 @@ However, the default paths are always first. That means if you modify the PATH u
 
 Basically, you can't use `/etc/paths.d` to set the PATH. The `python3` installed by Homebrew on Intel or Apple will always win. We could vilify [Homebrew](https://gist.github.com/pudquick/29bc95b6c49703992981864e48f8e341) but Apple is also guilty. If you want a different `python3`, you have to specify it in `/etc/zprofile`, `/etc/zshrc`, `~/.zprofile`, or `~/.zshrc`.
 
-The real solution is that Apple needs to change `path_helper` to put `/etc/paths.d` *before* the default PATH. I don't have a perfect memory but I'm pretty sure that everything I've read about modifying the PATH variable looks like this: `export PATH="/custom/location:$PATH"`, which puts the customizations first. `path_helper` is basically doing this: `export PATH="$PATH:/custom/location"`, which kind of defaults the whole purpose.
+The real solution is that Apple needs to change `path_helper` to put `/etc/paths.d` *before* the default PATH. I don't have a perfect memory but I'm pretty sure that everything I've read about modifying the PATH variable looks like this: `export PATH="/custom/location:$PATH"`, which puts the customizations first. `path_helper` is basically doing this: `export PATH="$PATH:/custom/location"`, which kind of defeats the whole purpose.
 
 Sad. I really liked `/etc/paths.d` and there are several tools that use it (like XQuartz). But hey, I'm a Systems Administrator, I can fix this. Put this in your shell startup scripts (like `/etc/zprofile`)! LOL
 
 	export PATH=`echo $PATH | sed -e 's#\(/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin\):\(.*\)#\2:\1#g'`
 
-The next problem is that the order that the items are added isn't alphabetical ([because of APFS](https://www.softec.lu/site/DevelopersCorner/MasteringThePathHelper)?).
+The next problem with /etc/paths.d is that they can't be ordered ([because of APFS](https://www.softec.lu/site/DevelopersCorner/MasteringThePathHelper)?). So you have no idea what will have precendence.
 
-There's also an [open-source replacement](https://github.com/yb66/path_helper).
+As a side note, there is an [open-source replacement](https://github.com/yb66/path_helper).
 
 ### Where is `python-jamf` installed?
 
