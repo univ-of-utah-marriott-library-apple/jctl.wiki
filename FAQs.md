@@ -10,7 +10,7 @@ Executing this command will generate a CSV file containing information about the
 
 If you wish to narrow down the search by specifying certain computers, you can utilize the following command:
 
-`jctl computers -R regex -S apps`
+`jctl computers -r regex -S apps`
 
 Here is an abbreviated example of the output you can expect:
 
