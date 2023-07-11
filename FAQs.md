@@ -1,6 +1,6 @@
 Here, we aim to compile a list of frequently asked questions (FAQs) regarding `jctl`. This section will provide answers and information to address some of the common queries you may have about this tool.
 
-## Is it possible to get the granular Patch Management Report?
+## Is it possible to get a Patch Management Report?
 
 To obtain a comprehensive list of installed applications and their respective versions on your Macs, you can utilize the following command:
 
