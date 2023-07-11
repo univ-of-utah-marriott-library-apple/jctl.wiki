@@ -18,6 +18,7 @@ Here is an abbreviated example of the output you can expect:
 "/Applications/Utilities/Adobe Sync/CoreSyncExtension/ACCFinderBundleLoader.app","5.14.2.1",X,,
 "/Applications/Utilities/Adobe Sync/CoreSyncExtension/ACCFinderBundleLoader.app","5.14.3.1",,,```
 
+
 ## How do I find which version of `jctl` I am using?
 
 To check the installed version of jctl, use the following command:
