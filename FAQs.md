@@ -30,8 +30,8 @@ For example, the output will resemble the following:
 
 ```
 jctl --version
-jctl 1.1.15
-python_jamf 0.7.3 (0.6.9 required)
+jctl 1.1.19
+python_jamf 0.8.3 (0.8.3 required)
 ```
 
 This command will display the version of jctl and any additional relevant information, such as the required version of the `python_jamf` library.
