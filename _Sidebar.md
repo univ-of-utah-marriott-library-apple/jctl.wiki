@@ -44,6 +44,7 @@
   - [Update Versions by Policy](./patch.py#update-patch-versions-by-patch-policy)
   - [Assign Pkg to Def Version](./patch.py#assign-package-to-new-patch-definition-version)
   - [Modify Patch settings](./patch.py#modify-patch-settings)
+- [FAQs](./FAQs)
 - [More](./More)
   - [Development Server](./More#development-server)
   - [Docker](./More#Docker)
