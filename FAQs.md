@@ -14,10 +14,11 @@ If you wish to narrow down the search by specifying certain computers, you can u
 
 Here is an abbreviated example of the output you can expect:
 
-```application,version,spare-01,spare-02,spare-04
+```
+application,version,spare-01,spare-02,spare-04
 "/Applications/Utilities/Adobe Sync/CoreSyncExtension/ACCFinderBundleLoader.app","5.14.2.1",X,,
-"/Applications/Utilities/Adobe Sync/CoreSyncExtension/ACCFinderBundleLoader.app","5.14.3.1",,,```
-
+"/Applications/Utilities/Adobe Sync/CoreSyncExtension/ACCFinderBundleLoader.app","5.14.3.1",,,
+```
 
 ## How do I find which version of `jctl` I am using?
 
@@ -27,8 +28,10 @@ To check the installed version of jctl, use the following command:
 
 For example, the output will resemble the following:
 
-```jctl --version
+```
+jctl --version
 jctl 1.1.15
-python_jamf 0.7.3 (0.6.9 required)```
+python_jamf 0.7.3 (0.6.9 required)
+```
 
 This command will display the version of jctl and any additional relevant information, such as the required version of the `python_jamf` library.
