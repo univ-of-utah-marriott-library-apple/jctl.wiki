@@ -107,6 +107,8 @@ For examples please see https://github.com/univ-of-utah-marriott-library-apple/j
 
 `jctl` is a Python tool that provides a set of tools and functions for interacting with Jamf Pro, a popular device management platform for Apple devices. With `jctl`, MacAdmins (or developers) can automate and streamline administrative tasks related to managing Apple devices, such as macOS and iOS devices, within an organization.
 
-Python includes a logging module in its standard library, which offers a versatile framework for generating log messages within Python programs. However, due to prioritization and constraints in terms of time and resources, we have not dedicated efforts to support logging with `jctl` so far.
+By default, `jctl` logs information to the console. However, developers have the flexibility to configure the logging output to different destinations, such as files or external log management systems, by utilizing the logging configuration options provided by the Python logging module.Python includes a logging module in its standard library, which offers a versatile framework for generating log messages within Python programs. 
+
+However, due to prioritization and constraints in terms of time and resources, we have not dedicated efforts to support logging with `jctl` so far.
 
 If you consider this feature to be crucial, please submit an issue on the GitHub repository. We will make an attempt to address this functionality in the future.
