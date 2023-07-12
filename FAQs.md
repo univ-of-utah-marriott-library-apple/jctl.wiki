@@ -129,7 +129,7 @@ If you consider this feature to be crucial, please submit an issue on the GitHub
 
 ### `patch.py`
 
-`patch.py` is a deprecated script that was created to automate the patching process. It originally focused on patch management, including managing installer packages, assigning packages to patch definitions, updating versions, and supporting version release branching. However, most of the functionality has been replaced by various jctl subcommands, and the package upload feature stopped working around Jamf Pro 10.28.0. As a replacement, users are advised to refer to [jamf-upload(https://github.com/grahampugh/jamf-upload)]. It's important to note that certain functionalities within `patch.py` are specific to the Marriott Library's environment and may not work correctly in other environments. Although the tool is currently included, there are plans to remove it completely in the future.
+`patch.py` is a deprecated script that was created to automate the patching process. It originally focused on patch management, including managing installer packages, assigning packages to patch definitions, updating versions, and supporting version release branching. However, most of the functionality has been replaced by various jctl subcommands, and the package upload feature stopped working around Jamf Pro 10.28.0. As a replacement, users are advised to refer to [jamf-upload](https://github.com/grahampugh/jamf-upload). It's important to note that certain functionalities within `patch.py` are specific to the Marriott Library's environment and may not work correctly in other environments. Although the tool is currently included, there are plans to remove it completely in the future.
 
 ### `conf-python-jamf`
 
