@@ -112,3 +112,29 @@ By default, `jctl` logs information to the console. However, MacAdmins (or devel
 However, due to prioritization and constraints in terms of time and resources, we have not dedicated efforts to support logging with `jctl` so far.
 
 If you consider this feature to be crucial, please submit an issue on the GitHub repository. We will make an attempt to address this functionality in the future.
+
+## What ore the notable parts of these projects (`jctl` & `python-jamf`)?
+
+### `python-jamf`
+
+`python-jamf` is a Python library specifically designed for accessing the Jamf Pro Classic API. It enables programmatic access to data on a Jamf Pro server, allowing integrations with external utilities and systems. The library provides a class that directly maps to the API, handling URL requests, authentication, and conversion between XML/JSON and Python dictionaries/lists. With `python-jamf`, users have transparent access to the underlying API functionality and can easily work with the data and methods it provides.
+
+### `jctl`
+
+`jctl` is a command line tool that allows users to perform CRUD operations on a Jamf Pro or Jamf Cloud server. It provides automation capabilities for repetitive tasks and offers additional options not found in the web GUI. `jctl` is closely tied to `python-jamf`, which is a Python library specifically designed for the Jamf Pro Classic API and serves as the primary driver for `jctl`.
+
+### `pkgctl` 
+
+`pkgctl` is a tool designed to simplify package management tasks. It focuses on packages, particularly those that require frequent updates, such as web browsers. By examining server data from the perspective of each package, `pkgctl` identifies relevant policies, patch software titles, patch policies, and computer groups associated with them. It provides an interactive mode where users can select package groups and effortlessly transfer policies, patch policies, and computer groups between different package versions. Additionally, `pkgctl` offers various formats for displaying information, such as viewing groups, usage, and performing clean-up operations. Using regular expressions, `pkgctl` can also set package definitions based on matching patch software titles and their versions.
+
+### `patch.py`
+
+`patch.py` is a deprecated script that was created to automate the patching process. It originally focused on patch management, including managing installer packages, assigning packages to patch definitions, updating versions, and supporting version release branching. However, most of the functionality has been replaced by various jctl subcommands, and the package upload feature stopped working around Jamf Pro 10.28.0. As a replacement, users are advised to refer to [jamf-upload(https://github.com/grahampugh/jamf-upload)]. It's important to note that certain functionalities within `patch.py` are specific to the Marriott Library's environment and may not work correctly in other environments. Although the tool is currently included, there are plans to remove it completely in the future.
+
+### `conf-python-jamf`
+
+`conf-python-jamf` is a tool used to configure credentials for `python-jamf`. It allows users to set specific credentials for `python-jamf` or utilize existing configurations stored in `~/Library/Preferences/com.github.autopkg.plist`. If the latter is unavailable, conf-python-jamf will check for `/Library/Preferences/com.jamfsoftware.jamf.plist` for server and username information, prompting for a password. If none of these configurations are found, `python-jamf` will require a password input with each run, unless `conf-python-jamf` is used to set `python-jamf` specific credentials.
+
+## `keyring`
+
+The `keyring` Python library is utilized to enhance credential security by accessing the system `keyring` service from Python. It supports macOS Keychain and Linux KWallet, encrypted files that securely store account names and passwords for various applications, servers, and confidential information. With `conf-python-jamf`, users can securely store their Jamf Pro server URL, API user account name, and password in the `keyring` service. However, using the `keyring` may prompt for permission to access the Keychain, and if users prefer not to grant Python access, they can store the Jamf Pro server and credentials in `AutoPkg` preferences, which are not encrypted and accessible to all processes on the computer.
