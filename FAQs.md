@@ -170,3 +170,12 @@ Create a Jamf Pro API User on your Jamf Pro server. Inside the virtual environme
 
 ##### Test the configuration
  After configuration, you can test the connection to the Jamf Pro server by running `conf-python-jamf -t`. If the configuration is successful, you should see a response similar to `{'accounts': {'groups': None, 'users': {'user': {'id': '1', 'name': 'MY_NAME'}}}}`.
+
+
+### Can I install `jctl` with Installer Package?
+
+At present, the installation of `jctl` and `python-jamf` does not support the use of an installer package. Our focus and resources have not yet been allocated to creating installer packages for these tools.
+
+An Apple installer package, commonly known as a `.pkg` file, is a file format used on macOS for software installation. It is a container that includes all the necessary files, scripts, and metadata required to install an application or package on a macOS system. And is a poplular installation method used by Apple, 3rd party developers and MacAdmins.
+
+If you consider this feature to be crucial, please submit an issue on the GitHub repository. We will make an attempt to address this functionality in the future.
