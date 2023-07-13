@@ -174,7 +174,7 @@ Create a Jamf Pro API User on your Jamf Pro server. Inside the virtual environme
 
 ### Can I install `jctl` with Installer Package?
 
-Currently, it is not possible to install `jctl` and `python-jamf` using an installer package. We recommend using `pipenv` for the installation process instead. It's worth noting that `jctl` and `python-jamf` are primarily intended for MacAdmin systems or servers rather than widespread deployment across multiple Mac devices, making installer packages less necessary. Our team has not prioritized the development of installer packages for these tools at this time.
+Currently, it is not possible to install `jctl` and `python-jamf` using an installer package, unless you create a custom package installer yourself. We recommend using `pipenv` for the installation process instead. It's worth noting that `jctl` and `python-jamf` are primarily intended for MacAdmin systems or servers rather than widespread deployment across multiple Mac devices, making installer packages less necessary. Our team has not prioritized the development of installer packages for these tools at this time.
 
 An Apple installer package, commonly known as a `.pkg` file, is a file format used on macOS for software installation. It is a container that includes all the necessary files, scripts, and metadata required to install an application or package on a macOS system. And is a poplular installation method used by Apple, 3rd party developers and MacAdmins.
 
