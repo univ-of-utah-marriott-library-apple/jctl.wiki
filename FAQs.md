@@ -138,3 +138,35 @@ If you consider this feature to be crucial, please submit an issue on the GitHub
 ## `keyring`
 
 The [`keyring`](https://github.com/jaraco/keyring) Python library is utilized to enhance credential security by accessing the system `keyring` service from Python. It supports macOS Keychain and Linux KWallet, encrypted files that securely store account names and passwords for various applications, servers, and confidential information. With `conf-python-jamf`, users can securely store their Jamf Pro server URL, API user account name, and password in the `keyring` service. However, using the `keyring` may prompt for permission to access the Keychain, and if users prefer not to grant Python access, they can store the Jamf Pro server and credentials in `AutoPkg` preferences, which are not encrypted and accessible to all processes on the computer.
+
+### How to install `jctl`?
+
+#### Install Python 3.6 or Later
+To successfully install and use `jctl` along with the required Python library `python-jamf`, it is necessary to have Python version 3.6 or later installed. It's important to note that Python 3.6 and Python 3.7 have reached their end-of-life status, as indicated on the Python developer web page. Therefore, it is recommended to have at least Python 3.8 installed, as a bare minimum, to ensure compatibility with `jctl` and `python-jamf`.
+
+##### How to Install Python?
+Installing Python on macOS can be confusing, but here are some key points to keep in mind. Starting with macOS 12.3, Python is no longer included, but you can install it using the Apple Command Line Developer Tools prompt or through the official Python installer from [python.org](python.org). Anaconda and Homebrew are alternative options. Pay attention to the "python" and "python3" binaries; different installations may provide one or both. The `PATH` environment variable determines where the system looks for Python. Libraries like `python-jamf` have specific locations depending on the Python version. To avoid errors, ensure the correct Python version is used. Consider using a Python virtual environment like `pipenv` to manage dependencies and simplify the installation process.
+
+See the "Installing Python" wiki page for more details.
+
+#### `pipenv`
+To install `jctl`, it is recommended to use `pipenv`, which creates a virtual environment with a self-contained site directory containing Python and `python-jamf`. 
+
+`pipenv` is a package management tool used for creating and managing Python virtual environments and handling project dependencies. It combines the functionality of `pip` (the package installer) and `virtualenv` (a tool for creating isolated Python environments).
+
+Here are the steps to install and configure `jctl`:
+
+#####  Create a folder for your pipfile
+Run `mkdir jctl ; cd jctl` to create and navigate to the folder.
+
+##### Install the module and requirements
+Execute `pipenv install jctl` to install `jctl` and its dependencies.
+
+##### Activate the virtual environment
+Activate the virtual environment by running `pipenv shell`. This will ensure that you are using the installed `jctl` within the virtual environment.
+
+##### Configure the Jamf Server
+Create a Jamf Pro API User on your Jamf Pro server. Inside the virtual environment shell, run `conf-python-jamf` to configure the connection to the Jamf Pro server. Enter the hostname, username, and password as prompted.
+
+##### Test the configuration
+ After configuration, you can test the connection to the Jamf Pro server by running `conf-python-jamf -t`. If the configuration is successful, you should see a response similar to `{'accounts': {'groups': None, 'users': {'user': {'id': '1', 'name': 'MY_NAME'}}}}`.
