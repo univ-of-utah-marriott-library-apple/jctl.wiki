@@ -22,7 +22,7 @@ application,version,spare-01,spare-02,spare-04
 
 ## How do I find which version of `jctl` I am using?
 
-To check the installed version of jctl, use the following command:
+To check the installed version of `jctl`, use the following command:
 
 `jctl --version`
 
@@ -34,7 +34,7 @@ jctl 1.1.19
 python_jamf 0.8.3 (0.8.3 required)
 ```
 
-This command will display the version of jctl and any additional relevant information, such as the required version of the `python_jamf` library.
+This command will display the version of `jctl` and any additional relevant information, such as the required version of the `python_jamf` library.
 
 ## How do I find out all the `jctl` available options?
 
@@ -129,11 +129,11 @@ If you consider this feature to be crucial, please submit an issue on the GitHub
 
 ### `patch.py`
 
-`patch.py` is a deprecated script that was created to automate the patching process. It originally focused on patch management, including managing installer packages, assigning packages to patch definitions, updating versions, and supporting version release branching. However, most of the functionality has been replaced by various jctl subcommands, and the package upload feature stopped working around Jamf Pro 10.28.0. As a replacement, users are advised to refer to [jamf-upload](https://github.com/grahampugh/jamf-upload). It's important to note that certain functionalities within `patch.py` are specific to the Marriott Library's environment and may not work correctly in other environments. Although the tool is currently included, there are plans to remove it completely in the future.
+`patch.py` is a deprecated script that was created to automate the patching process. It originally focused on patch management, including managing installer packages, assigning packages to patch definitions, updating versions, and supporting version release branching. However, most of the functionality has been replaced by various `jctl` subcommands, and the package upload feature stopped working around Jamf Pro 10.28.0. As a replacement, users are advised to refer to [jamf-upload](https://github.com/grahampugh/jamf-upload). It's important to note that certain functionalities within `patch.py` are specific to the Marriott Library's environment and may not work correctly in other environments. Although the tool is currently included, there are plans to remove it completely in the future.
 
 ### `conf-python-jamf`
 
-`conf-python-jamf` is a tool used to configure credentials for `python-jamf`. It allows users to set specific credentials for `python-jamf` or utilize existing configurations stored in `~/Library/Preferences/com.github.autopkg.plist`. If the latter is unavailable, conf-python-jamf will check for `/Library/Preferences/com.jamfsoftware.jamf.plist` for server and username information, prompting for a password. If none of these configurations are found, `python-jamf` will require a password input with each run, unless `conf-python-jamf` is used to set `python-jamf` specific credentials.
+`conf-python-jamf` is a tool used to configure credentials for `python-jamf`. It allows users to set specific credentials for `python-jamf` or utilize existing configurations stored in `~/Library/Preferences/com.github.autopkg.plist`. If the latter is unavailable, `conf-python-jamf` will check for `/Library/Preferences/com.jamfsoftware.jamf.plist` for server and username information, prompting for a password. If none of these configurations are found, `python-jamf` will require a password input with each run, unless `conf-python-jamf` is used to set `python-jamf` specific credentials.
 
 ## `keyring`
 
