@@ -198,7 +198,7 @@ To uninstall `jctl` from your virtual environment, you can follow these steps:
 
  - Exit the current virtual environment session and ensure that the session is saved.
  - Navigate to the folder containing your `pipfile` by using the command: `cd jctl`
- - Uninstall the `jclt` module by executing the command: `pipenv uninstall jctl`
+ - Uninstall the `jctl` module by executing the command: `pipenv uninstall jctl`
  - Similarly, uninstall `python-jamf` by running: `pipenv uninstall python-jamf`
 
 After completing these steps, the `jctl` and `python-jamf` modules will be removed from the Python libraries within your virtual environment.
