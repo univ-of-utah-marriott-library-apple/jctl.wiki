@@ -187,7 +187,7 @@ To upgrade `jctl` to the latest version within your virtual environment, you can
  - Exit the current virtual environment session and ensure that the session is saved.
  - Navigate to the folder containing your `pipfile` by using the command: `cd jctl`
  - Upgrade the `jctl` module and its requirements by executing the command: `pipenv update jctl`
- - eactivate the virtual environment by running: `pipenv shell`
+ - Reactivate the virtual environment by running: `pipenv shell`
 
 These steps will upgrade `jctl` to the latest version and ensure that your virtual environment is using the updated version.
 
