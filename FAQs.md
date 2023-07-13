@@ -179,3 +179,14 @@ Currently, it is not possible to install `jctl` and `python-jamf` using an insta
 An Apple installer package, commonly known as a `.pkg` file, is a file format used on macOS for software installation. It is a container that includes all the necessary files, scripts, and metadata required to install an application or package on a macOS system. And is a poplular installation method used by Apple, 3rd party developers and MacAdmins.
 
 If you consider this feature to be crucial, please submit an issue on the GitHub repository. We will make an attempt to address this functionality in the future.
+
+### How to uninstall `jctl`?
+
+To uninstall `jctl` from your virtual environment, you can follow these steps:
+
+1. Exit the current virtual environment session and ensure that the session is saved.
+2. Navigate to the folder containing your `pipfile` by using the command: `cd jctl`
+3. Uninstall the `python-jamf` module by executing the command: `pipenv uninstall python-jamf`
+4. Similarly, uninstall `jctl` by running: `pipenv uninstall jctl`
+
+After completing these steps, the `python-jamf` and `jctl` modules will be removed from the Python libraries within your virtual environment.
