@@ -147,7 +147,7 @@ To successfully install and use `jctl` along with the required Python library `p
 ##### How to Install Python?
 Installing Python on macOS can be confusing, but here are some key points to keep in mind. Starting with macOS 12.3, Python is no longer included, but you can install it using the Apple Command Line Developer Tools prompt or through the official Python installer from [python.org](python.org). Anaconda and Homebrew are alternative options. Pay attention to the "python" and "python3" binaries; different installations may provide one or both. The `PATH` environment variable determines where the system looks for Python. Libraries like `python-jamf` have specific locations depending on the Python version. To avoid errors, ensure the correct Python version is used. Consider using a Python virtual environment like `pipenv` to manage dependencies and simplify the installation process.
 
-See the "Installing Python" wiki page for more details.
+See the [Installing Python](./Installing-Python) wiki page for more details.
 
 #### `pipenv`
 To install `jctl`, it is recommended to use `pipenv`, which creates a virtual environment with a self-contained site directory containing Python and `python-jamf`. 
