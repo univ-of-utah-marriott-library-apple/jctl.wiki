@@ -180,13 +180,25 @@ An Apple installer package, commonly known as a `.pkg` file, is a file format us
 
 If you consider this feature to be crucial, please submit an issue on the GitHub repository. We will make an attempt to address this functionality in the future.
 
+### How can I upgrade `jctl`?
+
+To upgrade `jctl` to the latest version within your virtual environment, you can follow these steps:
+
+ - Exit the current virtual environment session and ensure that the session is saved.
+ - Navigate to the folder containing your `pipfile` by using the command: `cd jctl`
+ - Upgrade the `jctl` module and its requirements by executing the command: `pipenv update jctl`
+ - eactivate the virtual environment by running: `pipenv shell`
+
+These steps will upgrade `jctl` to the latest version and ensure that your virtual environment is using the updated version.
+
+
 ### How to uninstall `jctl`?
 
 To uninstall `jctl` from your virtual environment, you can follow these steps:
 
-1. Exit the current virtual environment session and ensure that the session is saved.
-2. Navigate to the folder containing your `pipfile` by using the command: `cd jctl`
-3. Uninstall the `python-jamf` module by executing the command: `pipenv uninstall python-jamf`
-4. Similarly, uninstall `jctl` by running: `pipenv uninstall jctl`
+ - Exit the current virtual environment session and ensure that the session is saved.
+ - Navigate to the folder containing your `pipfile` by using the command: `cd jctl`
+ - Uninstall the `jclt` module by executing the command: `pipenv uninstall jctl`
+ - Similarly, uninstall `python-jamf` by running: `pipenv uninstall python-jamf`
 
-After completing these steps, the `python-jamf` and `jctl` modules will be removed from the Python libraries within your virtual environment.
+After completing these steps, the `jctl` and `python-jamf` modules will be removed from the Python libraries within your virtual environment.
