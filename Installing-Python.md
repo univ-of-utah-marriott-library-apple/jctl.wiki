@@ -81,8 +81,8 @@ If you execute the wrong Python, you'll get this error.
 ```
 Traceback (most recent call last):
   File "/Users/james/jctl", line 27, in <module>
-    import jamf
-ModuleNotFoundError: No module named 'jamf'
+    import python-jamf
+ModuleNotFoundError: No module named 'python-jamf'
 ```
 
 You can find which `python-jamf` you are using by executing `pip3 show python-jamf`.
