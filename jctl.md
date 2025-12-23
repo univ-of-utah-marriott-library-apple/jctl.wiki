@@ -408,6 +408,12 @@ If you see the error "Conflict: Error: 5.8.4 (2421) is not a recognized version 
 
 The -j flag outputs json. This is extremely useful when used with `(jq)[https://stedolan.github.io/jq/]`. Here are some examples of using `jctl` with `jq`.
 
+Print a list of jctl commands that makes it easy to change all the names of every policy.
+
+```
+jctl policies -p general/id -p general/name -j | jq -r '.[] | "jctl policies -i \(.general.id) -u general/name=\"\(.general.name)\""'
+```
+
 Print all of the computer information in readable json.
 
 ```
