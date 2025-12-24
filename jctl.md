@@ -526,17 +526,17 @@ If you want to change something besides the name, like the Site, specify that in
 
 ```
 echo computergroups
-jctl -C prefs/jamf.biology.utah.edu.plist computergroups -p id -p name -p site -j | jq -r '.[] | "jctl computergroups -i \(.id) -u site=\"{\\\"name\\\": \\\"\(.site.name)\\\"}\" # \(.name)"'
+jctl computergroups -p id -p name -p site -j | jq -r '.[] | "jctl computergroups -i \(.id) -u site=\"{\\\"name\\\": \\\"\(.site.name)\\\"}\" # \(.name)"'
 echo patchsoftwaretitles
-jctl -C prefs/jamf.biology.utah.edu.plist patchsoftwaretitles -p id -p name -p site -j | jq -r '.[] | "jctl patchsoftwaretitles -i \(.id) -u site=\"{\\\"name\\\": \\\"\(.site.name)\\\"}\" # \(.name)"'
+jctl patchsoftwaretitles -p id -p name -p site -j | jq -r '.[] | "jctl patchsoftwaretitles -i \(.id) -u site=\"{\\\"name\\\": \\\"\(.site.name)\\\"}\" # \(.name)"'
 echo usergroups
-jctl -C prefs/jamf.biology.utah.edu.plist usergroups -p id -p name -p site -j | jq -r '.[] | "jctl usergroups -i \(.id) -u site=\"{\\\"name\\\": \\\"\(.site.name)\\\"}\" # \(.name)"'
+jctl usergroups -p id -p name -p site -j | jq -r '.[] | "jctl usergroups -i \(.id) -u site=\"{\\\"name\\\": \\\"\(.site.name)\\\"}\" # \(.name)"'
 echo computers
-jctl -C prefs/jamf.biology.utah.edu.plist computers -p general/id -p general/name -p general/site -j | jq -r '.[] | "jctl computers -i \(.general.id) -u general/site=\"{\\\"name\\\": \\\"\(.general.site.name)\\\"}\" # \(.name)"'
+jctl computers -p general/id -p general/name -p general/site -j | jq -r '.[] | "jctl computers -i \(.general.id) -u general/site=\"{\\\"name\\\": \\\"\(.general.site.name)\\\"}\" # \(.name)"'
 echo osxconfigurationprofiles
-jctl -C prefs/jamf.biology.utah.edu.plist osxconfigurationprofiles -p general/name -p general/id -p general/site -j | jq -r '.[] | "jctl osxconfigurationprofiles -i \(.general.id) -u general/site=\"{\\\"name\\\": \\\"\(.general.site.name)\\\"}\" # \(.name)"'
+jctl osxconfigurationprofiles -p general/name -p general/id -p general/site -j | jq -r '.[] | "jctl osxconfigurationprofiles -i \(.general.id) -u general/site=\"{\\\"name\\\": \\\"\(.general.site.name)\\\"}\" # \(.name)"'
 echo policies
-jctl -C prefs/jamf.biology.utah.edu.plist policies -p general/id -p general/name -p general/site -j | jq -r '.[] | "jctl policies -i \(.general.id) -u general/site=\"{\\\"name\\\": \\\"\(.general.site.name)\\\"}\" # \(.name)"'
+jctl policies -p general/id -p general/name -p general/site -j | jq -r '.[] | "jctl policies -i \(.general.id) -u general/site=\"{\\\"name\\\": \\\"\(.general.site.name)\\\"}\" # \(.name)"'
 ```
 
 ### Path Quirkiness
