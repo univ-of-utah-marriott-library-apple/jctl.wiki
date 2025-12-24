@@ -469,7 +469,7 @@ jctl policies -p general/id -p general/name -j | jq -r '.[] | "\(.general.id)\t\
 
 ### Print jctl Commands to Change Names of Everything
 
-This is just like the section above but is prints the jctl commands needed to make the changes.
+This is just like the section above but it prints the jctl commands needed to make the changes.
 
 ```
 echo advancedcomputersearches
