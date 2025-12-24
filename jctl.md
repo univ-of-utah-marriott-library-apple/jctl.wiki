@@ -406,13 +406,7 @@ If you see the error "Conflict: Error: 5.8.4 (2421) is not a recognized version 
 
 ## Using with jq
 
-The -j flag outputs json. This is extremely useful when used with `(jq)[https://stedolan.github.io/jq/]`. Here are some examples of using `jctl` with `jq`.
-
-Print a list of jctl commands that makes it easy to change all the names of every policy.
-
-```
-jctl policies -p general/id -p general/name -j | jq -r '.[] | "jctl policies -i \(.general.id) -u general/name=\"\(.general.name)\""'
-```
+The -j flag outputs json. This is extremely useful when used with [`jq`](https://stedolan.github.io/jq/). Here are some examples of using `jctl` with `jq`.
 
 Print all of the computer information in readable json.
 
@@ -424,6 +418,125 @@ Print computer information based on an advanced computer search (I'm thinking of
 
 ```
 jctl computers -i `jctl advancedcomputersearches -r SOME_REGEX -p computers/computer/id -j | jq '.[] | to_entries[] | .value | join(" ")'| sed -e 's/"//g'`
+```
+
+### List IDs and Names of Everything
+
+This prints a list of ids followed by names of many of the objects in Jamf. This is useful if you want to put it in a spreadsheet and make changes. However, it requires some text editing to turn the list into a jctl command. The next section prints the lists as jctl commands.
+
+```
+echo advancedcomputersearches
+jctl advancedcomputersearches -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo buildings
+jctl buildings -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo categories
+jctl categories -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo computerextensionattributes
+jctl computerextensionattributes -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo computergroups
+jctl computergroups -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo departments
+jctl departments -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo diskencryptionconfigurations
+jctl diskencryptionconfigurations -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo distributionpoints
+jctl distributionpoints -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo networksegments
+jctl networksegments -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo packages
+jctl packages -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo patchsoftwaretitles
+jctl patchsoftwaretitles -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo printers
+jctl printers -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo scripts
+jctl scripts -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo sites
+jctl sites -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo usergroups
+jctl usergroups -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo users
+jctl users -p id -p name -j | jq -r '.[] | "\(.id)\t\"\(.name)\""'
+echo computers
+jctl computers -p general/id -p general/name -j | jq -r '.[] | "\(.general.id)\t\"\(.general.name)\""'
+echo osxconfigurationprofiles
+jctl osxconfigurationprofiles -p general/id -p general/name -j | jq -r '.[] | "\(.general.id)\t\"\(.general.name)\""'
+echo patchpolicies
+jctl patchpolicies -p general/id -p general/name -j | jq -r '.[] | "\(.general.id)\t\"\(.general.name)\""'
+echo policies
+jctl policies -p general/id -p general/name -j | jq -r '.[] | "\(.general.id)\t\"\(.general.name)\""'
+```
+
+### Print jctl Commands to Change Names of Everything
+
+This is just like the section above but is prints the jctl commands needed to make the changes.
+
+```
+echo advancedcomputersearches
+jctl advancedcomputersearches -p id -p name -j | jq -r '.[] | "jctl computers -i \(.id) -u name=\"\(.name)\""'
+echo buildings
+jctl buildings -p id -p name -j | jq -r '.[] | "jctl buildings -i \(.id) -u name=\"\(.name)\""'
+echo categories
+jctl categories -p id -p name -j | jq -r '.[] | "jctl categories -i \(.id) -u name=\"\(.name)\""'
+echo computerextensionattributes
+jctl computerextensionattributes -p id -p name -j | jq -r '.[] | "jctl computerextensionattributes -i \(.id) -u name=\"\(.name)\""'
+echo computergroups
+jctl computergroups -p id -p name -j | jq -r '.[] | "jctl computergroups -i \(.id) -u name=\"\(.name)\""'
+echo departments
+jctl departments -p id -p name -j | jq -r '.[] | "jctl departments -i \(.id) -u name=\"\(.name)\""'
+echo diskencryptionconfigurations
+jctl diskencryptionconfigurations -p id -p name -j | jq -r '.[] | "jctl diskencryptionconfigurations -i \(.id) -u name=\"\(.name)\""'
+echo distributionpoints
+jctl distributionpoints -p id -p name -j | jq -r '.[] | "jctl distributionpoints -i \(.id) -u name=\"\(.name)\""'
+echo networksegments
+jctl networksegments -p id -p name -j | jq -r '.[] | "jctl networksegments -i \(.id) -u name=\"\(.name)\""'
+echo packages
+jctl packages -p id -p name -j | jq -r '.[] | "jctl packages -i \(.id) -u name=\"\(.name)\""'
+echo patchsoftwaretitles
+jctl patchsoftwaretitles -p id -p name -j | jq -r '.[] | "jctl patchsoftwaretitles -i \(.id) -u name=\"\(.name)\""'
+echo printers
+jctl printers -p id -p name -j | jq -r '.[] | "jctl printers -i \(.id) -u name=\"\(.name)\""'
+echo scripts
+jctl scripts -p id -p name -j | jq -r '.[] | "jctl scripts -i \(.id) -u name=\"\(.name)\""'
+echo sites
+jctl sites -p id -p name -j | jq -r '.[] | "jctl sites -i \(.id) -u name=\"\(.name)\""'
+echo usergroups
+jctl usergroups -p id -p name -j | jq -r '.[] | "jctl usergroups -i \(.id) -u name=\"\(.name)\""'
+echo users
+jctl users -p id -p name -j | jq -r '.[] | "jctl users -i \(.id) -u name=\"\(.name)\""'
+echo computers
+jctl computers -p general/id -p general/name -j | jq -r '.[] | "jctl computers -i \(.general.id) -u general/name=\"\(.general.name)\""'
+echo osxconfigurationprofiles
+jctl osxconfigurationprofiles -p general/id -p general/name -j | jq -r '.[] | "jctl osxconfigur ationprofiles -i \(.general.id) -u general/name=\"\(.general.name)\""'
+echo patchpolicies
+jctl patchpolicies -p general/id -p general/name -j | jq -r '.[] | "jctl patchpolicies -i \(.general.id) -u general/name=\"\(.general.name)\""'
+echo policies
+jctl policies -p general/id -p general/name -j | jq -r '.[] | "jctl policies -i \(.general.id) -u general/name=\"\(.general.name)\""'
+```
+
+If you want to make it all run without verification or pauses, add `--use-the-force-luke --andele-andele`. Example:
+
+```
+jctl policies -p general/id -p general/name -j | jq -r '.[] | "jctl policies -i \(.general.id) --use-the-force-luke --andele-andele -u general/name=\"\(.general.name)\""'
+```
+
+### Print jctl Commands to Change Site of Everything
+
+If you want to change something besides the name, like the Site, specify that instead. Example:
+
+```
+echo computergroups
+jctl -C prefs/jamf.biology.utah.edu.plist computergroups -p id -p name -p site -j | jq -r '.[] | "jctl computergroups -i \(.id) -u site=\"{\\\"name\\\": \\\"\(.site.name)\\\"}\" # \(.name)"'
+echo patchsoftwaretitles
+jctl -C prefs/jamf.biology.utah.edu.plist patchsoftwaretitles -p id -p name -p site -j | jq -r '.[] | "jctl patchsoftwaretitles -i \(.id) -u site=\"{\\\"name\\\": \\\"\(.site.name)\\\"}\" # \(.name)"'
+echo usergroups
+jctl -C prefs/jamf.biology.utah.edu.plist usergroups -p id -p name -p site -j | jq -r '.[] | "jctl usergroups -i \(.id) -u site=\"{\\\"name\\\": \\\"\(.site.name)\\\"}\" # \(.name)"'
+echo computers
+jctl -C prefs/jamf.biology.utah.edu.plist computers -p general/id -p general/name -p general/site -j | jq -r '.[] | "jctl computers -i \(.general.id) -u general/site=\"{\\\"name\\\": \\\"\(.general.site.name)\\\"}\" # \(.name)"'
+echo osxconfigurationprofiles
+jctl -C prefs/jamf.biology.utah.edu.plist osxconfigurationprofiles -p general/name -p general/id -p general/site -j | jq -r '.[] | "jctl osxconfigurationprofiles -i \(.general.id) -u general/site=\"{\\\"name\\\": \\\"\(.general.site.name)\\\"}\" # \(.name)"'
+echo policies
+jctl -C prefs/jamf.biology.utah.edu.plist policies -p general/id -p general/name -p general/site -j | jq -r '.[] | "jctl policies -i \(.general.id) -u general/site=\"{\\\"name\\\": \\\"\(.general.site.name)\\\"}\" # \(.name)"'
 ```
 
 ### Path Quirkiness
